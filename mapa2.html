@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Dependencias y Mantenimiento</title>
+    <!-- Google Fonts Icons -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <!-- Leaflet CSS - CDN alternativo más estable -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="" />
+    <style>
+        :root {
+            --color-primary: #007bff;
+            --color-secondary: #6c757d;
+            --color-background: #f4f7f9;
+            --color-card-background: #ffffff;
+            --color-text: #343a40;
+            --color-light-text: #555;
+            --color-border: #dee2e6;
+            --color-table-header-bg: #f8f9fa;
+            --color-hover-bg: #e9ecef;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            --color-primary: #52a8ff;
+            --color-secondary: #8096a7;
+            --color-background: #121212;
+            --color-card-background: #1e1e1e;
+            --color-text: #e0e0e0;
+            --color-light-text: #bdbdbd;
+            --color-border: #333333;
+            --color-table-header-bg: #292929;
+            --color-hover-bg: #252525;
+        }
+
+        /* Organic Palette */
+        body.organic-palette {
+            --color-primary: #1a945b;
+            --color-secondary: #6f7a85;
+            --color-background: #fbfbfb;
+            --color-card-background: #ffffff;
+            --color-text: #2d3436;
+            --color-light-text: #5a6268;
+            --color-border: #e5e8e9;
+            --color-table-header-bg: #f0f2f5;
+            --color-hover-bg: #eaf0e6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-background);
+            margin: 0;
+            padding: 20px;
+            color: var(--color-text);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-section,
+        .list-section {
+            background-color: var(--color-card-background);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.8em;
+            color: var(--color-text);
+            border-bottom: 2px solid var(--color-hover-bg);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--color-border);
+            border-radius: 5px;
+            box-sizing: border-box;
+            background-color: var(--color-background);
+            color: var(--color-text);
+        }
+
+        .action-button {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s ease;
+        }
+
+        .action-button:hover {
+            background-color: #0056b3;
+        }
+
+        .palette-switcher {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+
+        .palette-switcher label {
+            margin: 0 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .palette-switcher input[type="radio"] {
+            margin-right: 5px;
+        }
+
+        .toggle-switch-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--color-border);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--color-card-background);
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--color-primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+        }
+
+        .status-ok {
+            background-color: #28a745;
+        }
+
+        .status-pending {
+            background-color: #ffc107;
+        }
+
+        .status-unresolved {
+            background-color: #dc3545;
+        }
+
+        /* Estilos para las nuevas tarjetas */
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card {
+            background-color: var(--color-card-background);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 200px;
+            height: 150px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            font-size: 3em;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--color-text);
+            text-align: center;
+        }
+
+        /* CORRECCIÓN CRÍTICA: Contenedor del mapa con posición relativa y z-index */
+        .map-container {
+            background-color: var(--color-card-background);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        #map {
+            height: 600px;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 0;
+        }
+
+        /* CORRECCIÓN: Asegurar que las imágenes del mapa se contengan correctamente */
+        .leaflet-container {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Corrección para iconos de marcadores */
+        .leaflet-default-icon-path {
+            background-image: url('https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png');
+        }
+
+        /* MEJORA: Estilos para popups más grandes y legibles */
+        .leaflet-popup-content-wrapper {
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .leaflet-popup-content {
+            margin: 16px 20px;
+            font-size: 16px;
+            line-height: 1.5;
+            min-width: 280px;
+        }
+
+        .custom-popup h4 {
+            color: var(--color-primary);
+            font-size: 18px;
+            margin: 0 0 12px 0;
+            font-weight: 600;
+        }
+
+        .custom-popup p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        .custom-popup strong {
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .custom-popup small {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .leaflet-popup-tip-container {
+            width: 30px;
+            height: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+
+        <div class="palette-switcher">
+            <div class="toggle-switch-container">
+                <label for="dark-mode-toggle">Modo Oscuro</label>
+                <label class="switch">
+                    <input type="checkbox" id="dark-mode-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <label style="display: none;">
+                <input type="radio" name="palette" data-palette="professional" checked>
+                Profesional
+            </label>
+            <label style="display: none;">
+                <input type="radio" name="palette" data-palette="organic">
+                Orgánica
+            </label>
+        </div>
+
+
+        <header>
+            <ul>
+                <li class="whitespace-normal break-words"><strong>🟢 Verde</strong> - Sin problemas (0 mantenimientos)
+                </li>
+                <li class="whitespace-normal break-words"><strong>🟡 Amarillo</strong> - Pendientes (1-2 mantenimientos)
+                </li>
+                <li class="whitespace-normal break-words"><strong>🔴 Rojo</strong> - Crítico (3+ mantenimientos)</li>
+            </ul>
+        </header>
+
+        <!-- Sección de Dependencias Geográficas -->
+        <div class="form-section" style="display: none;">
+            <h2>Gestor de Dependencias Geográficas</h2>
+            <form id="addLocationForm">
+                <div class="form-group">
+                    <label for="locationName">Nombre de la Localidad</label>
+                    <input type="text" id="locationName" name="locationName" required>
+                </div>
+                <button type="submit" class="action-button">Agregar Localidad</button>
+            </form>
+
+            <form id="addCenterForm" style="margin-top: 20px;">
+                <input type="hidden" id="centerId">
+                <div class="form-group">
+                    <label for="centerLocation">Seleccione Localidad</label>
+                    <select id="centerLocation" name="centerLocation" required>
+                        <option value="">Seleccione una localidad</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="centerName">Nombre del Centro (Hospital, CAP, etc.)</label>
+                    <input type="text" id="centerName" name="centerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="centerType">Tipo de Centro</label>
+                    <select id="centerType" name="centerType" required>
+                        <option value="">Seleccione un tipo</option>
+                        <option value="Hospital">Hospital</option>
+                        <option value="CAPs">CAPs</option>
+                        <option value="Laboratorio">Laboratorio</option>
+                    </select>
+                </div>
+                <button type="submit" class="action-button">Agregar Centro en el mapa</button>
+            </form>
+        </div>
+
+        <!-- Contenedor del Mapa CORREGIDO -->
+        <div class="map-container">
+            <h2>Ubicaciones de Centros de Salud</h2>
+            <div id="map"></div>
+        </div>
+
+    </div>
+
+    <!-- Leaflet JS - CDN alternativo más estable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin=""></script>
+
+    <script>
+        // CORRECCIÓN: Esperar a que Leaflet se cargue completamente
+        function waitForLeaflet(callback) {
+            if (typeof L !== 'undefined') {
+                callback();
+            } else {
+                console.log('Esperando a que se cargue Leaflet...');
+                setTimeout(() => waitForLeaflet(callback), 100);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            waitForLeaflet(() => {
+                initializeApp();
+            });
+        });
+
+        function initializeApp() {
+            const paletteRadios = document.querySelectorAll('input[name="palette"]');
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            const root = document.documentElement;
+            const body = document.body;
+
+            const palettes = {
+                professional: {
+                    '--color-primary': '#007bff',
+                    '--color-secondary': '#6c757d',
+                    '--color-background': '#f4f7f9',
+                    '--color-card-background': '#ffffff',
+                    '--color-text': '#343a40',
+                    '--color-light-text': '#555',
+                    '--color-border': '#dee2e6',
+                    '--color-table-header-bg': '#f8f9fa',
+                    '--color-hover-bg': '#e9ecef'
+                },
+                organic: {
+                    '--color-primary': '#1a945b',
+                    '--color-secondary': '#6f7a85',
+                    '--color-background': '#fbfbfb',
+                    '--color-card-background': '#ffffff',
+                    '--color-text': '#2d3436',
+                    '--color-light-text': '#5a6268',
+                    '--color-border': '#e5e8e9',
+                    '--color-table-header-bg': '#f0f2f5',
+                    '--color-hover-bg': '#eaf0e6'
+                }
+            };
+
+            function applyPalette(paletteName) {
+                const colors = palettes[paletteName];
+                for (const [key, value] of Object.entries(colors)) {
+                    root.style.setProperty(key, value);
+                }
+                if (paletteName === 'organic') {
+                    body.classList.add('organic-palette');
+                } else {
+                    body.classList.remove('organic-palette');
+                }
+            }
+
+            paletteRadios.forEach(radio => {
+                radio.addEventListener('change', (event) => {
+                    const selectedPalette = event.target.dataset.palette;
+                    applyPalette(selectedPalette);
+                });
+            });
+
+            darkModeToggle.addEventListener('change', (event) => {
+                if (event.target.checked) {
+                    body.classList.add('dark-mode');
+                } else {
+                    body.classList.remove('dark-mode');
+                }
+            });
+
+            // Set initial palette on load
+            applyPalette('professional');
+
+            // --- Lógica del Gestor de Dependencias Geográficas ---
+            const addLocationForm = document.getElementById('addLocationForm');
+            const addCenterForm = document.getElementById('addCenterForm');
+            const centerLocationSelect = document.getElementById('centerLocation');
+
+            // CORRECCIÓN: Usar variables en memoria en lugar de localStorage
+            let locationsData = [
+                { id: 'capital', name: 'La capital' },
+                { id: 'juana-koslay', name: 'Juana Koslay' },
+                { id: 'villa-mercedes', name: 'Villa Mercedes' },
+            ];
+
+            let centersData = [
+                { id: 1, locationId: 'capital', name: 'Hospital San Luis', type: 'Hospital', maintenanceCount: 2, lat: -33.306851695329605, lng: -66.2825047601001 },
+                { id: 2, locationId: 'capital', name: 'Laboratorio Central', type: 'Laboratorio', maintenanceCount: 0, lat: -33.2850, lng: -66.3300 },
+                { id: 3, locationId: 'juana-koslay', name: 'CAP Juana Koslay', type: 'CAPs', maintenanceCount: 5, lat: -33.2700, lng: -66.2900 },
+            ];
+
+            function renderLocationsDropdown() {
+                centerLocationSelect.innerHTML = '<option value="">Seleccione una localidad</option>';
+                locationsData.forEach(loc => {
+                    const option = document.createElement('option');
+                    option.value = loc.id;
+                    option.textContent = loc.name;
+                    centerLocationSelect.appendChild(option);
+                });
+            }
+
+            // CORRECCIÓN: Configurar iconos de Leaflet correctamente
+            // (Ya se configuró arriba en initializeApp)
+
+            // Inicializar el mapa
+            const sanLuisCoords = [-33.2808, -66.3374];
+            let map;
+
+            function initMap() {
+                console.log('Inicializando mapa...');
+
+                // Crear el mapa directamente ya que L está disponible
+                map = L.map('map').setView(sanLuisCoords, 11);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                    maxZoom: 19
+                }).addTo(map);
+
+                // Forzar redimensionamiento después de un breve delay
+                setTimeout(() => {
+                    map.invalidateSize();
+                    addMarkersToMap();
+                    console.log('Mapa inicializado correctamente');
+                }, 200);
+            }
+
+            function addMarkersToMap() {
+                if (!map) return;
+
+                // Limpiar marcadores existentes
+                map.eachLayer(layer => {
+                    if (layer instanceof L.Marker) {
+                        map.removeLayer(layer);
+                    }
+                });
+
+                centersData.forEach(center => {
+                    const location = locationsData.find(loc => loc.id === center.locationId);
+                    const locationName = location ? location.name : 'Desconocido';
+                    let statusText = '';
+                    let statusColor = '';
+
+                    if (center.maintenanceCount === 0) {
+                        statusText = 'Sin problemas';
+                        statusColor = 'green';
+                    } else if (center.maintenanceCount > 0 && center.maintenanceCount < 3) {
+                        statusText = 'Pendiente';
+                        statusColor = 'orange';
+                    } else {
+                        statusText = 'Problemas Críticos';
+                        statusColor = 'red';
+                    }
+
+                    const popupContent = `
+                        <div class="custom-popup">
+                            <h4>${center.name}</h4>
+                            <p><strong>Tipo:</strong> ${center.type}</p>
+                            <p><strong>Localidad:</strong> ${locationName}</p>
+                            <p><strong>Estado:</strong> 
+                                <span style="color: ${statusColor}; font-weight: bold; font-size: 16px;">${statusText}</span>
+                            </p>
+                            <p><small>${center.maintenanceCount} mantenimiento(s) pendiente(s)</small></p>
+                        </div>
+                    `;
+
+                    // MEJORA: Usar iconos personalizados según tipo y estado
+                    const customIcon = createCustomIcon(center.type, center.maintenanceCount);
+                    const marker = L.marker([center.lat, center.lng], { icon: customIcon }).addTo(map);
+
+                    marker.bindPopup(popupContent, {
+                        maxWidth: 320,
+                        minWidth: 280,
+                        className: 'custom-popup-wrapper'
+                    });
+                });
+            }
+
+            addLocationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const locationName = document.getElementById('locationName').value;
+                const newLocation = {
+                    id: locationName.toLowerCase().replace(/\s/g, '-'),
+                    name: locationName,
+                };
+                locationsData.push(newLocation);
+                renderLocationsDropdown();
+                addLocationForm.reset();
+                alert('Localidad agregada correctamente');
+            });
+
+            addCenterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const locationId = document.getElementById('centerLocation').value;
+                const centerName = document.getElementById('centerName').value;
+                const centerType = document.getElementById('centerType').value;
+
+                if (!map) {
+                    alert('El mapa aún no se ha cargado completamente');
+                    return;
+                }
+
+                const mapCenter = map.getCenter();
+
+                const newCenter = {
+                    id: Date.now(),
+                    locationId,
+                    name: centerName,
+                    type: centerType,
+                    maintenanceCount: 0,
+                    lat: mapCenter.lat,
+                    lng: mapCenter.lng,
+                };
+                centersData.push(newCenter);
+                addMarkersToMap();
+                addCenterForm.reset();
+                alert('Centro agregado correctamente en el mapa');
+            });
+
+            // CORRECCIÓN: Crear iconos personalizados más llamativos
+            function createCustomIcon(type, status) {
+                let iconColor = '#007bff'; // azul por defecto
+                let iconSymbol = '🏥'; // hospital por defecto
+
+                // Definir color según el estado
+                if (status === 0) {
+                    iconColor = '#28a745'; // verde
+                } else if (status < 3) {
+                    iconColor = '#ffc107'; // amarillo
+                } else {
+                    iconColor = '#dc3545'; // rojo
+                }
+
+                // Definir símbolo según el tipo
+                switch (type) {
+                    case 'Hospital':
+                        iconSymbol = '🏥';
+                        break;
+                    case 'CAPs':
+                        iconSymbol = '🚑';
+                        break;
+                    case 'Laboratorio':
+                        iconSymbol = '🧪';
+                        break;
+                    default:
+                        iconSymbol = '📍';
+                }
+
+                return L.divIcon({
+                    html: `
+                        <div style="
+                            width: 40px; 
+                            height: 40px; 
+                            background: ${iconColor}; 
+                            border-radius: 50%; 
+                            display: flex; 
+                            align-items: center; 
+                            justify-content: center; 
+                            font-size: 20px;
+                            border: 3px solid white;
+                            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+                            cursor: pointer;
+                        ">${iconSymbol}</div>
+                    `,
+                    className: 'custom-marker',
+                    iconSize: [40, 40],
+                    iconAnchor: [20, 40],
+                    popupAnchor: [0, -35]
+                });
+            }
+
+            // Renderizar datos al cargar la página
+            renderLocationsDropdown();
+            initMap();
+        }
+    </script>
+</body>
+
+</html>

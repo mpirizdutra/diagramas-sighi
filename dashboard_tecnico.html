@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard del Técnico - Sistema de Mantenimiento</title>
+    <style>
+        :root {
+            --color-primary: #007bff;
+            --color-secondary: #6c757d;
+            --color-background: #f4f7f9;
+            --color-card-background: #ffffff;
+            --color-text: #343a40;
+            --color-light-text: #555;
+            --color-border: #dee2e6;
+            --color-table-header-bg: #f8f9fa;
+            --color-hover-bg: #e9ecef;
+            --color-urgencia-alta: #dc3545;
+            --color-urgencia-media: #ffc107;
+            --color-urgencia-baja: #28a745;
+            --color-status-pendiente: #007bff;
+            --color-status-proceso: #ffc107;
+            --color-status-completada: #28a745;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            --color-primary: #52a8ff;
+            --color-secondary: #8096a7;
+            --color-background: #121212;
+            --color-card-background: #1e1e1e;
+            --color-text: #e0e0e0;
+            --color-light-text: #bdbdbd;
+            --color-border: #333333;
+            --color-table-header-bg: #292929;
+            --color-hover-bg: #252525;
+            --color-urgencia-alta: #e57373;
+            --color-urgencia-media: #ffd54f;
+            --color-urgencia-baja: #81c784;
+            --color-status-pendiente: #52a8ff;
+            --color-status-proceso: #ffd54f;
+            --color-status-completada: #81c784;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-background);
+            margin: 0;
+            padding: 20px;
+            color: var(--color-text);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .kpi-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background-color: var(--color-card-background);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            flex: 1;
+        }
+
+        .kpi-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.2em;
+            color: var(--color-light-text);
+        }
+
+        .kpi-card p {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: var(--color-primary);
+            margin: 0;
+        }
+
+        .dashboard-content {
+            display: flex;
+            gap: 20px;
+        }
+
+        .main-section {
+            flex-grow: 1;
+            background-color: var(--color-card-background);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar {
+            width: 300px;
+            background-color: var(--color-card-background);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.8em;
+            color: var(--color-text);
+            border-bottom: 2px solid var(--color-hover-bg);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            border-bottom: 1px solid var(--color-border);
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--color-table-header-bg);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: var(--color-hover-bg);
+        }
+
+        .urgencia-alta {
+            color: var(--color-urgencia-alta);
+            font-weight: bold;
+        }
+
+        .urgencia-media {
+            color: var(--color-urgencia-media);
+            font-weight: bold;
+        }
+
+        .urgencia-baja {
+            color: var(--color-urgencia-baja);
+            font-weight: bold;
+        }
+
+        .status-pendiente {
+            color: var(--color-status-pendiente);
+            font-weight: bold;
+        }
+
+        .status-proceso {
+            color: var(--color-status-proceso);
+            font-weight: bold;
+        }
+
+        .status-completada {
+            color: var(--color-status-completada);
+            font-weight: bold;
+        }
+
+        .action-button {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .action-button:hover {
+            background-color: #0056b3;
+        }
+
+        .technician-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .technician-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .technician-list li:last-child {
+            border-bottom: none;
+        }
+
+        .palette-switcher {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 20px;
+        }
+
+        .palette-switcher label {
+            margin: 0 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .palette-switcher input[type="radio"] {
+            margin-right: 5px;
+        }
+
+        /* Toggle switch styles */
+        .toggle-switch-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--color-border);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: var(--color-card-background);
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--color-primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header class="header">
+            <h1>Panel de Control del Técnico</h1>
+        </header>
+
+        <div class="palette-switcher">
+            <div class="toggle-switch-container">
+                <label for="dark-mode-toggle">Modo Oscuro</label>
+                <label class="switch">
+                    <input type="checkbox" id="dark-mode-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <label>
+                <input type="radio" name="palette" data-palette="professional" checked>
+                Profesional
+            </label>
+            <label>
+                <input type="radio" name="palette" data-palette="organic">
+                Orgánica
+            </label>
+        </div>
+
+        <div class="kpi-container">
+            <div class="kpi-card">
+                <h3>Tareas Asignadas</h3>
+                <p>5</p>
+            </div>
+            <div class="kpi-card">
+                <h3>Tareas en Proceso</h3>
+                <p>3</p>
+            </div>
+            <div class="kpi-card">
+                <h3>Tareas Completadas Hoy</h3>
+                <p>2</p>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <div class="main-section">
+                <h2>Mis Tareas Asignadas</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Urgencia</th>
+                            <th>Equipo</th>
+                            <th>Ubicación</th>
+                            <th>Descripción</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Ejemplo de una tarea asignada -->
+                        <tr>
+                            <td>001</td>
+                            <td><span class="urgencia-alta">Alta</span></td>
+                            <td>Calefacción-23</td>
+                            <td>Ala Sur</td>
+                            <td>El sistema de calefacción no enciende.</td>
+                            <td><span class="status-proceso">En proceso</span></td>
+                            <td><button class="action-button">Completar</button></td>
+                        </tr>
+                        <!-- Ejemplo de una tarea asignada -->
+                        <tr>
+                            <td>002</td>
+                            <td><span class="urgencia-media">Media</span></td>
+                            <td>Ascensor-4</td>
+                            <td>Edificio A</td>
+                            <td>Falla intermitente en los botones.</td>
+                            <td><span class="status-pendiente">Pendiente</span></td>
+                            <td><button class="action-button">Iniciar</button></td>
+                        </tr>
+                        <!-- Ejemplo de otra tarea asignada -->
+                        <tr>
+                            <td>004</td>
+                            <td><span class="urgencia-baja">Baja</span></td>
+                            <td>Ventilador-12</td>
+                            <td>Comedor</td>
+                            <td>Ruido extraño al encender.</td>
+                            <td><span class="status-pendiente">Pendiente</span></td>
+                            <td><button class="action-button">Iniciar</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="sidebar">
+                <h2>Mis Estadísticas</h2>
+                <ul class="technician-list">
+                    <li>Día: 2 completadas</li>
+                    <li>Semana: 15 completadas</li>
+                    <li>Mes: 60 completadas</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const paletteRadios = document.querySelectorAll('input[name="palette"]');
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            const root = document.documentElement;
+            const body = document.body;
+
+            const palettes = {
+                professional: {
+                    '--color-primary': '#007bff',
+                    '--color-secondary': '#6c757d',
+                    '--color-background': '#f4f7f9',
+                    '--color-card-background': '#ffffff',
+                    '--color-text': '#343a40',
+                    '--color-light-text': '#555',
+                    '--color-border': '#dee2e6',
+                    '--color-table-header-bg': '#f8f9fa',
+                    '--color-hover-bg': '#e9ecef',
+                    '--color-urgencia-alta': '#dc3545',
+                    '--color-urgencia-media': '#ffc107',
+                    '--color-urgencia-baja': '#28a745',
+                    '--color-status-pendiente': '#007bff',
+                    '--color-status-proceso': '#ffc107',
+                    '--color-status-completada': '#28a745'
+                },
+                organic: {
+                    '--color-primary': '#1a945b',
+                    '--color-secondary': '#6f7a85',
+                    '--color-background': '#fbfbfb',
+                    '--color-card-background': '#ffffff',
+                    '--color-text': '#2d3436',
+                    '--color-light-text': '#5a6268',
+                    '--color-border': '#e5e8e9',
+                    '--color-table-header-bg': '#f0f2f5',
+                    '--color-hover-bg': '#eaf0e6',
+                    '--color-urgencia-alta': '#e74c3c',
+                    '--color-urgencia-media': '#f39c12',
+                    '--color-urgencia-baja': '#2ecc71',
+                    '--color-status-pendiente': '#1a945b',
+                    '--color-status-proceso': '#f39c12',
+                    '--color-status-completada': '#2ecc71'
+                }
+            };
+
+            function applyPalette(paletteName) {
+                const colors = palettes[paletteName];
+                for (const [key, value] of Object.entries(colors)) {
+                    root.style.setProperty(key, value);
+                }
+            }
+
+            paletteRadios.forEach(radio => {
+                radio.addEventListener('change', (event) => {
+                    const selectedPalette = event.target.dataset.palette;
+                    applyPalette(selectedPalette);
+                });
+            });
+
+            darkModeToggle.addEventListener('change', (event) => {
+                if (event.target.checked) {
+                    body.classList.add('dark-mode');
+                } else {
+                    body.classList.remove('dark-mode');
+                }
+            });
+
+            // Set initial palette on load
+            applyPalette('professional');
+        });
+    </script>
+
+</body>
+
+</html>
