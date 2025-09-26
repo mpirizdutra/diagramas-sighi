@@ -346,6 +346,25 @@
             border-color: var(--color-primary);
         }
 
+        .part-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        #image-preview {
+            max-width: 100%;
+            max-height: 150px;
+            margin-top: 10px;
+            border-radius: 8px;
+            object-fit: contain;
+            display: none;
+            border: 1px solid var(--color-border);
+        }
+
         @media (max-width: 768px) {
             .main-container {
                 flex-direction: column;
@@ -389,7 +408,7 @@
                 </label>
             </div>
 
-        
+
 
             <div class="form-section">
                 <h2 id="form-title">Agregar Nuevo Repuesto</h2>
@@ -411,6 +430,11 @@
                         <label for="partLocation">Ubicación</label>
                         <input type="text" id="partLocation" name="partLocation" required>
                     </div>
+                    <div class="form-group">
+                        <label for="partImage">URL de la Imagen</label>
+                        <input type="url" id="partImage" name="partImage">
+                        <img id="image-preview" src="#" alt="Previsualización de la imagen">
+                    </div>
                     <button type="submit" class="action-button" id="submitButton">Agregar Repuesto</button>
                 </form>
             </div>
@@ -430,6 +454,7 @@
                 <table class="inventory-table">
                     <thead>
                         <tr>
+                            <th>Imagen</th>
                             <th>Nombre</th>
                             <th>Código</th>
                             <th>Cantidad</th>
@@ -460,6 +485,8 @@
             const partCodeInput = document.getElementById('partCode');
             const partQuantityInput = document.getElementById('partQuantity');
             const partLocationInput = document.getElementById('partLocation');
+            const partImageInput = document.getElementById('partImage');
+            const imagePreview = document.getElementById('image-preview');
             const partIdInput = document.getElementById('partId');
             const searchInput = document.getElementById('searchInput');
             const filterButtons = document.querySelectorAll('.filter-buttons button');
@@ -525,10 +552,10 @@
 
             // --- Lógica del Gestor de Inventario de Repuestos ---
             let spareParts = JSON.parse(localStorage.getItem('spareParts')) || [
-                { id: 1, name: 'Bomba de agua', code: 'BW-500', quantity: 2, location: 'Almacén 1' },
-                { id: 2, name: 'Filtro de aire', code: 'FA-210', quantity: 8, location: 'Almacén 2' },
-                { id: 3, name: 'Sensor de presión', code: 'SP-10', quantity: 1, location: 'Almacén 3' },
-                { id: 4, name: 'Termostato', code: 'T-75', quantity: 4, location: 'Almacén 1' }
+                { id: 1, name: 'Bomba de agua', code: 'BW-500', quantity: 2, location: 'Almacén 1', image: 'https://placehold.co/50x50/cccccc/ffffff?text=Bomba' },
+                { id: 2, name: 'Filtro de aire', code: 'FA-210', quantity: 8, location: 'Almacén 2', image: 'https://placehold.co/50x50/cccccc/ffffff?text=Filtro' },
+                { id: 3, name: 'Sensor de presión', code: 'SP-10', quantity: 1, location: 'Almacén 3', image: 'https://placehold.co/50x50/cccccc/ffffff?text=Sensor' },
+                { id: 4, name: 'Termostato', code: 'T-75', quantity: 4, location: 'Almacén 1', image: 'https://placehold.co/50x50/cccccc/ffffff?text=Termo' }
             ];
 
             function renderSpareParts(filter = 'all', searchTerm = '') {
@@ -560,6 +587,7 @@
                     }
 
                     tr.innerHTML = `
+                        <td><img src="${part.image}" alt="${part.name}" class="part-image" onerror="this.onerror=null;this.src='https://placehold.co/50x50/cccccc/ffffff?text=No+Img';"></td>
                         <td>${part.name}</td>
                         <td>${part.code}</td>
                         <td><span class="stock-pill ${stockClass}">${part.quantity}</span></td>
@@ -581,7 +609,8 @@
                     name: partNameInput.value,
                     code: partCodeInput.value,
                     quantity: parseInt(partQuantityInput.value),
-                    location: partLocationInput.value
+                    location: partLocationInput.value,
+                    image: partImageInput.value || 'https://placehold.co/50x50/cccccc/ffffff?text=No+Img'
                 };
 
                 if (partId) {
@@ -600,6 +629,8 @@
                 formTitle.textContent = 'Agregar Nuevo Repuesto';
                 submitButton.textContent = 'Agregar Repuesto';
                 partIdInput.value = '';
+                imagePreview.style.display = 'none';
+                imagePreview.src = '#';
                 renderSpareParts();
             });
 
@@ -622,6 +653,9 @@
                         partCodeInput.value = partToEdit.code;
                         partQuantityInput.value = partToEdit.quantity;
                         partLocationInput.value = partToEdit.location;
+                        partImageInput.value = partToEdit.image;
+                        imagePreview.src = partToEdit.image;
+                        imagePreview.style.display = 'block';
                         formTitle.textContent = 'Editar Repuesto';
                         submitButton.textContent = 'Actualizar Repuesto';
                     }
@@ -645,6 +679,15 @@
                     currentFilter = button.id.replace('filter-', '');
                     renderSpareParts(currentFilter, currentSearchTerm);
                 });
+            });
+
+            partImageInput.addEventListener('input', () => {
+                if (partImageInput.value) {
+                    imagePreview.src = partImageInput.value;
+                    imagePreview.style.display = 'block';
+                } else {
+                    imagePreview.style.display = 'none';
+                }
             });
 
             // Renderizar la lista de repuestos al cargar la página
