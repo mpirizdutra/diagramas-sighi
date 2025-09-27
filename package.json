@@ -1,0 +1,58 @@
+{
+ 
+  "name": "hospital_demo",
+ 
+  "version": "1.0.0",
+ 
+  "description": "",
+ 
+  "main": "app.js",
+ 
+  "scripts": {
+ 
+   
+  "start": "node app.js",
+ 
+   
+  "test": "echo \"Error: no test specified\" && exit 1"
+ 
+  },
+ 
+  "dependencies": {
+ 
+   
+  "body-parser": "^2.2.0",
+ 
+   
+  "express": "^5.1.0",
+ 
+   
+  "express-session": "^1.18.2"
+ 
+  },
+ 
+  "repository": {
+ 
+   
+  "type": "git",
+ 
+   
+  "url": "git+https://github.com/mpirizdutra89/hospital_demo.git"
+ 
+  },
+ 
+  "keywords": [],
+ 
+  "author": "",
+ 
+  "license": "ISC",
+ 
+  "bugs": {
+ 
+   
+  "url": "https://github.com/mpirizdutra89/hospital_demo/issues"
+ 
+  },
+ 
+  "homepage": "https://github.com/mpirizdutra89/hospital_demo#readme"
+}

@@ -188,7 +188,7 @@
 
     <div class="login-container">
         <h1>Iniciar Sesión</h1>
-        <form id="login-form">
+        <form id="login-form" action="/login" method="POST">
             <div class="form-group">
                 <label for="username">Usuario:</label>
                 <input type="text" id="username" name="username" required>
@@ -199,6 +199,14 @@
             </div>
             <button type="submit" class="action-button">Acceder</button>
         </form>
+        <p id="error-message"></p>
+        <script>
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            if (error) {
+                document.getElementById('error-message').innerText = 'Usuario o contraseña incorrectos.';
+            }
+        </script>
 
         <div class="palette-switcher">
             <div class="toggle-switch-container">
