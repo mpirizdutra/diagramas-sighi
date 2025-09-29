@@ -662,6 +662,19 @@
                 max-height: 90vh;
             }
         }
+
+        .volver {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .volver:hover {
+            background-color: #c82333;
+        }
     </style>
 </head>
 
@@ -671,6 +684,7 @@
 
         <div class="sidebar">
             <header class="header">
+                <a class="volver" href="/dashboard">Volver al inicio</a>
                 <h1>Sistema de Organigrama</h1>
             </header>
 
@@ -694,24 +708,27 @@
 
             <div class="form-section">
                 <h3>Acciones Rápidas</h3>
-                
+
                 <button class="action-button" id="addEmployeeBtn" style="width: 100%; margin-bottom: 10px;">
-                    <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 5px;">person_add</span>
+                    <span class="material-symbols-outlined"
+                        style="vertical-align: middle; margin-right: 5px;">person_add</span>
                     Nuevo Empleado
                 </button>
 
                 <button class="action-button" id="addTrainingBtn" style="width: 100%; margin-bottom: 10px;">
-                    <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 5px;">school</span>
+                    <span class="material-symbols-outlined"
+                        style="vertical-align: middle; margin-right: 5px;">school</span>
                     Nueva Capacitación
                 </button>
 
                 <button class="secondary-button" id="exportOrgBtn" style="width: 100%; margin-bottom: 10px;">
-                    <span class="material-symbols-outlined" style="vertical-align: middle; margin-right: 5px;">download</span>
+                    <span class="material-symbols-outlined"
+                        style="vertical-align: middle; margin-right: 5px;">download</span>
                     Exportar Organigrama
                 </button>
 
                 <h3>Filtros</h3>
-                
+
                 <div class="form-group">
                     <label for="filterByRole">Por Rol</label>
                     <select id="filterByRole">
@@ -792,7 +809,7 @@
                         <div class="analytics-label">Certificados</div>
                     </div>
                 </div>
-                
+
                 <div id="employeesList">
                     <!-- Lista de empleados se genera dinámicamente -->
                 </div>
@@ -1119,15 +1136,15 @@
             navTabs.forEach(tab => {
                 tab.addEventListener('click', () => {
                     const targetTab = tab.dataset.tab;
-                    
+
                     // Desactivar todos los tabs
                     navTabs.forEach(t => t.classList.remove('active'));
                     tabContents.forEach(content => content.classList.remove('active'));
-                    
+
                     // Activar el tab seleccionado
                     tab.classList.add('active');
                     document.getElementById(targetTab).classList.add('active');
-                    
+
                     // Cargar contenido específico del tab
                     loadTabContent(targetTab);
                 });
@@ -1140,7 +1157,7 @@
 
                 // Filtrar empleados según filtros activos
                 let filteredEmployees = employeesData;
-                
+
                 const roleFilter = document.getElementById('filterByRole').value;
                 const specialtyFilter = document.getElementById('filterBySpecialty').value;
                 const statusFilter = document.getElementById('filterByStatus').value;
@@ -1207,12 +1224,12 @@
             // Función para abrir perfil de empleado
             function openEmployeeProfile(employee) {
                 const modalContent = document.getElementById('modalContent');
-                
-                const skillsHTML = employee.skills.map(skill => 
+
+                const skillsHTML = employee.skills.map(skill =>
                     `<span class="skill-tag ${skill.level}">${skill.name} (${skill.level})</span>`
                 ).join('');
 
-                const certificationsHTML = employee.certifications.map(cert => 
+                const certificationsHTML = employee.certifications.map(cert =>
                     `<div class="training-item">
                         <div class="training-title">${cert.name} 
                             <span class="training-status status-${cert.status}">${cert.status}</span>
@@ -1299,18 +1316,18 @@
             function generateEmployeesList() {
                 const employeesList = document.getElementById('employeesList');
                 employeesList.innerHTML = '<h3>Lista de Personal</h3>';
-                
+
                 employeesData.forEach(employee => {
                     const card = document.createElement('div');
                     card.className = 'training-item';
                     card.style.cursor = 'pointer';
-                    
+
                     const statusColor = {
                         'available': 'var(--color-success)',
                         'busy': 'var(--color-warning)',
                         'offline': 'var(--color-secondary)'
                     }[employee.status];
-                    
+
                     card.innerHTML = `
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div>
@@ -1324,7 +1341,7 @@
                             </div>
                         </div>
                     `;
-                    
+
                     card.addEventListener('click', () => openEmployeeProfile(employee));
                     employeesList.appendChild(card);
                 });
@@ -1334,21 +1351,21 @@
             function generateTrainingPrograms() {
                 const trainingPrograms = document.getElementById('trainingPrograms');
                 trainingPrograms.innerHTML = '<h3>Programas de Capacitación</h3>';
-                
+
                 trainingsData.forEach(training => {
                     const card = document.createElement('div');
                     card.className = 'training-item';
-                    
+
                     const participantNames = training.participants
                         .map(id => employeesData.find(emp => emp.id === id)?.name || 'Desconocido')
                         .join(', ');
-                    
+
                     const statusColors = {
                         'active': 'var(--color-info)',
                         'planned': 'var(--color-warning)',
                         'completed': 'var(--color-success)'
                     };
-                    
+
                     card.innerHTML = `
                         <div class="training-title">${training.title}
                             <span class="training-status" style="background-color: ${statusColors[training.status]}">${training.status}</span>
@@ -1363,7 +1380,7 @@
                             <strong>Período:</strong> ${training.startDate} al ${training.endDate}
                         </div>
                     `;
-                    
+
                     trainingPrograms.appendChild(card);
                 });
             }
@@ -1372,45 +1389,45 @@
             function generateCollaborationMatrix() {
                 const matrix = document.getElementById('collaborationMatrix');
                 matrix.innerHTML = '';
-                
+
                 const teams = ['Refrigeración', 'Electricidad', 'Calefacción', 'Médicos', 'General'];
-                
+
                 // Header row
                 const headerCell = document.createElement('div');
                 headerCell.className = 'matrix-cell matrix-header';
                 headerCell.textContent = 'Equipos';
                 matrix.appendChild(headerCell);
-                
+
                 teams.forEach(team => {
                     const cell = document.createElement('div');
                     cell.className = 'matrix-cell matrix-header';
                     cell.textContent = team;
                     matrix.appendChild(cell);
                 });
-                
+
                 // Data rows
                 teams.forEach(rowTeam => {
                     const rowHeader = document.createElement('div');
                     rowHeader.className = 'matrix-cell matrix-header';
                     rowHeader.textContent = rowTeam;
                     matrix.appendChild(rowHeader);
-                    
+
                     teams.forEach(colTeam => {
                         const cell = document.createElement('div');
                         cell.className = 'matrix-cell matrix-value';
-                        
+
                         if (rowTeam === colTeam) {
                             cell.textContent = '-';
                             cell.style.backgroundColor = 'var(--color-table-header-bg)';
                         } else {
                             const value = Math.random() * 5;
                             cell.textContent = value.toFixed(1);
-                            
+
                             if (value >= 4) cell.classList.add('high');
                             else if (value >= 2.5) cell.classList.add('medium');
                             else cell.classList.add('low');
                         }
-                        
+
                         matrix.appendChild(cell);
                     });
                 });

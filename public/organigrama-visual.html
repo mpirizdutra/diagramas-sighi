@@ -225,6 +225,19 @@
         input:checked+.slider:before {
             transform: translateX(26px);
         }
+
+        .volver {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .volver:hover {
+            background-color: #c82333;
+        }
     </style>
 </head>
 
@@ -232,6 +245,7 @@
 
     <div class="container">
         <header class="header">
+            <a class="volver" href="/dashboard">Volver al inicio</a>
             <h1>Organigrama de la Empresa</h1>
         </header>
 
