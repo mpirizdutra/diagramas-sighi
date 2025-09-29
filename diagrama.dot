@@ -1,0 +1,119 @@
+digraph G {
+    // Configuración general del grafo
+    graph [
+        rankdir=LR; // Dirección de izquierda a derecha
+        bgcolor="#f8f8f8";
+        fontname="Inter";
+        label="Diagrama ER: Pilar 1 - Organigrama y Acceso";
+        labelloc=t;
+        labeljust=c;
+    ];
+    node [
+        shape=none;
+        margin=0;
+        fontname="Inter";
+    ];
+    edge [
+        fontname="Inter";
+        color="#343a40";
+    ];
+
+    // Estilo para las tablas
+    subgraph cluster_tablas {
+        label = "";
+        bgcolor="#ffffff";
+        style=rounded;
+
+        // Tabla EMPLEADOS (Perfil Humano)
+        Empleados [
+            label=<
+                <table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#e0f7fa">
+                    <tr><td colspan="3" bgcolor="#007bff" align="left"><font color="white"><b>EMPLEADOS</b> (Perfil)</font></td></tr>
+                    <tr><td align="left" port="id" bgcolor="#aed581"><b>PK</b></td><td align="left"><b>id</b></td><td align="left">string</td></tr>
+                    <tr><td align="left"></td><td align="left">nombreCompleto</td><td align="left">string</td></tr>
+                    <tr><td align="left" port="dependenciaId">FK</td><td align="left">dependenciaId</td><td align="left">string</td></tr>
+                    <tr><td align="left"></td><td align="left">cargo</td><td align="left">string</td></tr>
+                    <tr><td align="left"></td><td align="left">emailCorporativo</td><td align="left">string</td></tr>
+                    <tr><td align="left" port="jefeId" bgcolor="#ffab91"><b>FK</b></td><td align="left"><b>jefeId</b> (Opcional)</td><td align="left">string</td></tr>
+                </table>
+            >
+        ];
+
+        // Tabla ROLES (Permisos de Seguridad)
+        Roles [
+            label=<
+                <table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#e3f2fd">
+                    <tr><td colspan="3" bgcolor="#673ab7" align="left"><font color="white"><b>ROLES</b> (Permisos)</font></td></tr>
+                    <tr><td align="left" port="id" bgcolor="#aed581"><b>PK</b></td><td align="left"><b>id</b></td><td align="left">string</td></tr>
+                    <tr><td align="left"></td><td align="left">nombre</td><td align="left">string</td></tr>
+                    <tr><td align="left"></td><td align="left">permisos</td><td align="left">map (Pilares: Acción)</td></tr>
+                </table>
+            >
+        ];
+
+        // Tabla USUARIOS_DEL_SISTEMA (Cuenta de Acceso)
+        Usuarios_del_Sistema [
+            label=<
+                <table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#fff3e0">
+                    <tr><td colspan="3" bgcolor="#ff8f00" align="left"><font color="white"><b>USUARIOS_DEL_SISTEMA</b> (Acceso)</font></td></tr>
+                    <tr><td align="left" port="id" bgcolor="#aed581"><b>PK</b></td><td align="left"><b>id</b></td><td align="left">string (UID)</td></tr>
+                    <tr><td align="left" port="empleadoId" bgcolor="#ffab91"><b>FK</b></td><td align="left"><b>empleadoId</b></td><td align="left">string</td></tr>
+                    <tr><td align="left" port="rolId" bgcolor="#ffab91"><b>FK</b></td><td align="left"><b>rolId</b></td><td align="left">string</td></tr>
+                    <tr><td align="left"></td><td align="left">activoSistema</td><td align="left">boolean</td></tr>
+                </table>
+            >
+        ];
+        
+        // Nueva Tabla CREDENCIALES (Gestión de Login/Autenticación)
+        Credenciales [
+            label=<
+                <table border="0" cellborder="1" cellspacing="0" cellpadding="4" bgcolor="#ffe0b2">
+                    <tr><td colspan="3" bgcolor="#fb8c00" align="left"><font color="white"><b>CREDENCIALES</b> (Login)</font></td></tr>
+                    <tr><td align="left" port="id" bgcolor="#aed581"><b>PK/FK</b></td><td align="left"><b>id</b></td><td align="left">string (UID)</td></tr>
+                    <tr><td align="left"></td><td align="left">ultima_sesion</td><td align="left">timestamp</td></tr>
+                    <tr><td align="left"></td><td align="left">intentos_fallidos</td><td align="left">integer</td></tr>
+                    <tr><td align="left"></td><td align="left">bloqueado_hasta</td><td align="left">timestamp</td></tr>
+                </table>
+            >
+        ];
+    }
+
+    // RELACIONES
+
+    // 1. Roles (1) a Usuarios_del_Sistema (N)
+    Roles:id -> Usuarios_del_Sistema:rolId [
+        label="1:N";
+        headlabel="M";
+        taillabel="1";
+        style=bold;
+        color="#673ab7";
+    ];
+
+    // 2. Empleados (1) a Usuarios_del_Sistema (0 o 1)
+    Empleados:id -> Usuarios_del_Sistema:empleadoId [
+        label="1:0..1";
+        headlabel="1";
+        taillabel="1";
+        style=dashed; // Opcionalidad
+        color="#007bff";
+    ];
+    
+    // 3. Relación de Jerarquía (Autorreferencia)
+    Empleados:id -> Empleados:jefeId [
+        label="1:0..N";
+        headlabel="M";
+        taillabel="1";
+        style=bold;
+        color="#28a745"; // Color verde para la jerarquía
+    ];
+
+    // 4. NUEVA RELACIÓN: Usuarios del Sistema (1) a Credenciales (1)
+    // Se usa el mismo UID como clave principal/foránea para un mapeo 1:1
+    Usuarios_del_Sistema:id -> Credenciales:id [
+        label="1:1";
+        headlabel="1";
+        taillabel="1";
+        style=bold;
+        color="#ff8f00"; // Color naranja para la autenticación
+    ];
+}
