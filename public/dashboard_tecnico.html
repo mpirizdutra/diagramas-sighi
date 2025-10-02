@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard del Técnico - Sistema de Mantenimiento</title>
+    <title>Dashboard del Técnico - Sistema de Mantenimiento (Demo Mejorada)</title>
+    <!-- Incluimos Font Awesome para los íconos de cámara/spinner/QR -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
     <style>
         :root {
             --color-primary: #007bff;
@@ -172,7 +174,8 @@
             font-weight: bold;
         }
 
-        .action-button {
+        .action-button-table {
+            /* Renombrado para no chocar con el botón del QR */
             background-color: var(--color-primary);
             color: white;
             border: none;
@@ -182,7 +185,7 @@
             transition: background-color 0.3s ease;
         }
 
-        .action-button:hover {
+        .action-button-table:hover {
             background-color: #0056b3;
         }
 
@@ -284,7 +287,114 @@
         .volver:hover {
             background-color: #c82333;
         }
-        
+
+        /* --- ESTILOS DE LA NUEVA SECCIÓN QR/FORMULARIO --- */
+        .qr-scanner-section {
+            background-color: var(--color-card-background);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+            border-top: 5px solid var(--color-primary);
+            /* Borde distintivo */
+        }
+
+        .qr-scanner-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .scanner-visual {
+            flex-grow: 1;
+            border: 2px dashed var(--color-border);
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 5px;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .scanner-visual.escaneando {
+            border-color: var(--color-primary);
+            background-color: var(--color-hover-bg);
+            animation: pulse-border 1s infinite alternate;
+            /* Animación simple */
+        }
+
+        @keyframes pulse-border {
+            from {
+                opacity: 0.6;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .qr-scanner-button {
+            background-color: var(--color-urgencia-baja);
+            /* Verde/Éxito */
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .qr-scanner-button:hover {
+            background-color: #1e7e34;
+        }
+
+        /* Tarjeta de Información del Equipo */
+        .equipo-info-card {
+            border: 1px solid var(--color-border);
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            background-color: var(--color-table-header-bg);
+            display: none;
+            /* Inicialmente oculto */
+        }
+
+        .equipo-info-card.visible {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .equipo-info-card h3 {
+            margin-top: 0;
+            color: var(--color-primary);
+            font-size: 1.4em;
+        }
+
+        .equipo-info-card p {
+            margin: 8px 0;
+            font-size: 1em;
+        }
+
+        .equipo-info-card strong {
+            font-weight: 700;
+        }
     </style>
 </head>
 
@@ -353,7 +463,7 @@
                             <td>Ala Sur</td>
                             <td>El sistema de calefacción no enciende.</td>
                             <td><span class="status-proceso">En proceso</span></td>
-                            <td><button class="action-button">Completar</button></td>
+                            <td><button class="action-button-table">Completar</button></td>
                         </tr>
                         <!-- Ejemplo de una tarea asignada -->
                         <tr>
@@ -363,7 +473,7 @@
                             <td>Edificio A</td>
                             <td>Falla intermitente en los botones.</td>
                             <td><span class="status-pendiente">Pendiente</span></td>
-                            <td><button class="action-button">Iniciar</button></td>
+                            <td><button class="action-button-table">Iniciar</button></td>
                         </tr>
                         <!-- Ejemplo de otra tarea asignada -->
                         <tr>
@@ -373,7 +483,7 @@
                             <td>Comedor</td>
                             <td>Ruido extraño al encender.</td>
                             <td><span class="status-pendiente">Pendiente</span></td>
-                            <td><button class="action-button">Iniciar</button></td>
+                            <td><button class="action-button-table">Iniciar</button></td>
                         </tr>
                     </tbody>
                 </table>
@@ -388,9 +498,90 @@
                 </ul>
             </div>
         </div>
+
+        <!-- PANEL FORMULARIO / ESCÁNER QR SIMULADO (LA VISTA INFERIOR) -->
+        <section id="qr-scanner-section" class="qr-scanner-section">
+            <h2>Escanear Equipo (Modo Demo)</h2>
+            <div class="qr-scanner-content">
+                <button id="btn-iniciar-scanner" class="qr-scanner-button">
+                    <i class="fas fa-camera"></i> Iniciar Escáner QR
+                </button>
+                <div id="scanner-visual" class="scanner-visual">
+                    <p id="scanner-message" style="margin:0; color: var(--color-light-text);">Presiona el botón para
+                        simular el escaneo de un equipo.</p>
+                </div>
+            </div>
+
+            <!-- Zona para mostrar los datos del equipo escaneado -->
+            <div id="equipo-info-card" class="equipo-info-card">
+                <h3>Datos del Equipo Escaneado (Activo ID: <span id="activo-id"></span>)</h3>
+                <p><strong>Modelo:</strong> <span id="activo-modelo"></span></p>
+                <p><strong>Ubicación Actual:</strong> <span id="activo-ubicacion"></span></p>
+                <p><strong>Último Mant.:</strong> <span id="activo-mantenimiento"></span></p>
+                <button class="action-button-table" style="margin-top: 10px;">Ver Historial Completo</button>
+            </div>
+        </section>
+
     </div>
 
     <script>
+        // --- Lógica del Escáner QR (DEMO) ---
+        const btnScanner = document.getElementById('btn-iniciar-scanner');
+        const scannerVisual = document.getElementById('scanner-visual');
+        const scannerMessage = document.getElementById('scanner-message');
+        const infoCard = document.getElementById('equipo-info-card');
+
+        // Datos simulados (como si vinieran de tu backend Node.js)
+        const equipoEscaneado = {
+            id: 'EQP-2025-NJS',
+            modelo: 'Servidor NODE 3000',
+            ubicacion: 'Rack Principal - Sala A-101',
+            mantenimiento: '2025-09-28 (Limpieza de ventiladores)',
+            serial: 'SN7890ASDF'
+        };
+
+        function cargarDatos(data) {
+            document.getElementById('activo-id').textContent = data.id;
+            document.getElementById('activo-modelo').textContent = data.modelo;
+            document.getElementById('activo-ubicacion').textContent = data.ubicacion;
+            document.getElementById('activo-mantenimiento').textContent = data.mantenimiento;
+        }
+
+        function simularEscaneo() {
+            // 1. Ocultar info anterior
+            infoCard.classList.remove('visible');
+
+            // 2. Simulación de la acción de escaneo
+            btnScanner.disabled = true;
+            // Usamos Font Awesome para el spinner
+            btnScanner.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Escaneando...';
+            scannerVisual.classList.add('escaneando');
+            scannerMessage.textContent = 'Procesando código QR y buscando datos del activo...';
+
+            // 3. Simular la latencia de red (ej. 2 segundos)
+            setTimeout(() => {
+                // 4. Cargar datos
+                cargarDatos(equipoEscaneado);
+
+                // 5. Mostrar la info
+                infoCard.classList.add('visible');
+
+                // 6. Volver al estado normal
+                scannerVisual.classList.remove('escaneando');
+                btnScanner.innerHTML = '<i class="fas fa-camera"></i> Iniciar Escáner QR';
+                scannerMessage.textContent = '¡Escaneo completo! Presiona de nuevo.';
+                btnScanner.disabled = false;
+
+            }, 2000);
+        }
+
+        // Asignar el evento al botón
+        btnScanner.addEventListener('click', simularEscaneo);
+
+        // --- Fin Lógica del Escáner QR ---
+
+
+        // --- Lógica de Paletas y Modo Oscuro ---
         document.addEventListener('DOMContentLoaded', () => {
             const paletteRadios = document.querySelectorAll('input[name="palette"]');
             const darkModeToggle = document.getElementById('dark-mode-toggle');
