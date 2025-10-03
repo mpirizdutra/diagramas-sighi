@@ -19,6 +19,7 @@
             --color-urgencia-alta: #dc3545;
             --color-urgencia-media: #ffc107;
             --color-urgencia-baja: #28a745;
+            --color-success: #28a745;
         }
 
         /* Dark Mode */
@@ -35,6 +36,41 @@
             --color-urgencia-alta: #e57373;
             --color-urgencia-media: #ffd54f;
             --color-urgencia-baja: #81c784;
+            --color-success: #81c784;
+        }
+
+        /* Organic Palette (Overrides base colors) */
+        body.organic-palette {
+            --color-primary: #1a945b;
+            --color-secondary: #6f7a85;
+            --color-background: #fbfbfb;
+            --color-card-background: #ffffff;
+            --color-text: #2d3436;
+            --color-light-text: #5a6268;
+            --color-border: #e5e8e9;
+            --color-table-header-bg: #f0f2f5;
+            --color-hover-bg: #eaf0e6;
+            --color-urgencia-alta: #e74c3c;
+            --color-urgencia-media: #f39c12;
+            --color-urgencia-baja: #2ecc71;
+            --color-success: #2ecc71;
+        }
+
+        /* Dark Mode on Organic Palette */
+        body.dark-mode.organic-palette {
+            --color-primary: #48c48a;
+            --color-secondary: #aeb4ba;
+            --color-background: #1a1a1a;
+            --color-card-background: #282828;
+            --color-text: #f0f0f0;
+            --color-light-text: #cccccc;
+            --color-border: #444444;
+            --color-table-header-bg: #383838;
+            --color-hover-bg: #333333;
+            --color-urgencia-alta: #ff7f73;
+            --color-urgencia-media: #ffc107;
+            --color-urgencia-baja: #82d499;
+            --color-success: #82d499;
         }
 
         body {
@@ -70,6 +106,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
             text-align: center;
             flex: 1;
+            transition: background-color 0.3s, box-shadow 0.3s;
         }
 
         .kpi-card h3 {
@@ -96,6 +133,7 @@
             padding: 30px;
             border-radius: 10px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.3s, box-shadow 0.3s;
         }
 
         .sidebar {
@@ -104,6 +142,7 @@
             padding: 20px;
             border-radius: 10px;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.3s, box-shadow 0.3s;
         }
 
         h2 {
@@ -158,11 +197,17 @@
             padding: 10px 15px;
             border-radius: 5px;
             cursor: pointer;
-            transition: background-color 0.3s ease;
+            transition: background-color 0.3s ease, box-shadow 0.3s;
         }
 
-        .action-button:hover {
+        .action-button:hover:not(:disabled) {
             background-color: #0056b3;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .action-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
 
         .technician-list {
@@ -174,6 +219,7 @@
         .technician-list li {
             padding: 10px 0;
             border-bottom: 1px solid var(--color-border);
+            transition: background-color 0.3s;
         }
 
         .technician-list li:last-child {
@@ -252,7 +298,7 @@
         }
 
         .volver {
-            background-color: #dc3545;
+            background-color: var(--color-urgencia-alta);
             color: white;
             padding: 10px 20px;
             text-decoration: none;
@@ -262,6 +308,127 @@
 
         .volver:hover {
             background-color: #c82333;
+        }
+
+        /* --- Estilos para el Modal de Asignación --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+        }
+
+        .modal-content {
+            background-color: var(--color-card-background);
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19);
+            width: 90%;
+            max-width: 450px;
+            color: var(--color-text);
+        }
+
+        .close-btn {
+            color: var(--color-light-text);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--color-text);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #assignmentForm label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        #technicianSelect {
+            width: 100%;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid var(--color-border);
+            box-sizing: border-box;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            transition: background-color 0.3s;
+        }
+
+        .assign-action {
+            width: 100%;
+            margin-top: 20px;
+            background-color: var(--color-success);
+            padding: 12px;
+        }
+
+        .assign-action:hover {
+            background-color: #1e7e34;
+        }
+
+        #assignmentMessage {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            background-color: #e9f7ef;
+            color: var(--color-success);
+            text-align: center;
+        }
+
+        /* --- Nuevos Estilos para Filtros de Tareas --- */
+        .task-filter-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter-tab {
+            background-color: var(--color-hover-bg);
+            color: var(--color-light-text);
+            padding: 8px 15px;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .filter-tab:hover {
+            background-color: var(--color-primary);
+            color: var(--color-card-background);
+        }
+
+        .filter-tab.active-tab {
+            background-color: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+        }
+
+        body.dark-mode .filter-tab:hover {
+            background-color: var(--color-primary);
+            color: var(--color-card-background);
+        }
+
+        body.dark-mode .filter-tab {
+            background-color: #292929;
+            color: #bdbdbd;
+            border-color: #333333;
         }
     </style>
 </head>
@@ -284,11 +451,11 @@
                 </label>
             </div>
             <label>
-                <input type="radio" name="palette" data-palette="professional" checked>
+                <input type="radio" name="palette" data-palette="professional" id="palette-professional" checked>
                 Profesional
             </label>
             <label>
-                <input type="radio" name="palette" data-palette="organic">
+                <input type="radio" name="palette" data-palette="organic" id="palette-organic">
                 Orgánica
             </label>
         </div>
@@ -296,21 +463,32 @@
         <div class="kpi-container">
             <div class="kpi-card">
                 <h3>Solicitudes Pendientes</h3>
-                <p>12</p>
+                <p id="kpi-pending-count">0</p>
             </div>
             <div class="kpi-card">
                 <h3>Órdenes Asignadas</h3>
-                <p>8</p>
+                <p id="kpi-assigned-count">0</p>
             </div>
             <div class="kpi-card">
-                <h3>Técnicos Ocupados</h3>
-                <p>4 / 6</p>
+                <h3>Técnicos Ocupados / Total</h3>
+                <p id="kpi-technicians-status">0 / 0</p>
             </div>
         </div>
 
         <div class="dashboard-content">
             <div class="main-section">
-                <h2>Solicitudes Pendientes</h2>
+                <!-- Título dinámico -->
+                <h2 id="main-section-title">Solicitudes Pendientes de Asignación</h2>
+
+                <!-- Filtros de Tareas -->
+                <div class="task-filter-tabs">
+                    <button class="filter-tab active-tab" data-filter="Pendiente" id="filter-pending">Pendientes (<span
+                            id="count-pending">0</span>)</button>
+                    <button class="filter-tab" data-filter="Asignada" id="filter-assigned">Asignadas (<span
+                            id="count-assigned">0</span>)</button>
+                </div>
+                <!-- Fin Filtros de Tareas -->
+
                 <table>
                     <thead>
                         <tr>
@@ -319,95 +497,296 @@
                             <th>Equipo</th>
                             <th>Ubicación</th>
                             <th>Descripción</th>
+                            <th>Asignado a</th>
                             <th>Acción</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <!-- Ejemplo de una solicitud de alta urgencia -->
-                        <tr>
-                            <td>001</td>
-                            <td><span class="urgencia-alta">Alta</span></td>
-                            <td>Calefacción-23</td>
-                            <td>Ala Sur</td>
-                            <td>El sistema de calefacción no enciende.</td>
-                            <td><button class="action-button">Asignar</button></td>
-                        </tr>
-                        <!-- Ejemplo de una solicitud de urgencia media -->
-                        <tr>
-                            <td>002</td>
-                            <td><span class="urgencia-media">Media</span></td>
-                            <td>Ascensor-4</td>
-                            <td>Edificio A</td>
-                            <td>Falla intermitente en los botones.</td>
-                            <td><button class="action-button">Asignar</button></td>
-                        </tr>
-                        <!-- Ejemplo de una solicitud de baja urgencia -->
-                        <tr>
-                            <td>003</td>
-                            <td><span class="urgencia-baja">Baja</span></td>
-                            <td>Foco-7</td>
-                            <td>Pasillo 3</td>
-                            <td>Una luz parpadea.</td>
-                            <td><button class="action-button">Asignar</button></td>
-                        </tr>
+                    <tbody id="taskListBody">
+                        <!-- Contenido se renderiza aquí -->
                     </tbody>
                 </table>
             </div>
 
             <div class="sidebar">
                 <h2>Estado de Técnicos</h2>
-                <ul class="technician-list">
-                    <li>Juan Perez (3 tareas)</li>
-                    <li>Carlos Gomez (1 tarea)</li>
-                    <li>Maria Lopez (0 tareas)</li>
-                    <li>Ana Ruiz (0 tareas)</li>
+                <ul class="technician-list" id="technicianStatusList">
+                    <!-- Contenido se renderiza aquí -->
                 </ul>
             </div>
         </div>
     </div>
 
+    <div id="assignmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModalBtn">&times;</span>
+            <h3>Asignar Tarea #<span id="modalTaskId"></span></h3>
+            <p style="color: var(--color-light-text);">Descripción: <span id="modalTaskDesc"></span></p>
+
+            <form id="assignmentForm">
+                <input type="hidden" id="currentTaskId">
+                <label for="technicianSelect">Seleccione Técnico:</label>
+                <select id="technicianSelect" required>
+                </select>
+
+                <button type="submit" class="action-button assign-action">Confirmar Asignación</button>
+            </form>
+            <div id="assignmentMessage" style="display: none;"></div>
+        </div>
+    </div>
     <script>
+        // --- 1. Datos Simulados (Simulando la respuesta de tu API Node.js) ---
+        let tasks = [
+            { id: 101, priority: 'Alta', location: 'Hospital Central - Ala Sur', equipment: 'Calefacción-23', description: 'El sistema de calefacción no enciende.', status: 'Pendiente', assignedTo: '' },
+            { id: 102, priority: 'Media', location: 'Edificio A', equipment: 'Ascensor-4', description: 'Falla intermitente en los botones.', status: 'Pendiente', assignedTo: '' },
+            { id: 103, priority: 'Baja', location: 'Pasillo 3', equipment: 'Foco-7', description: 'Una luz parpadea.', status: 'Pendiente', assignedTo: '' },
+            { id: 104, priority: 'Alta', location: 'Urgencias', equipment: 'Monitor-15', description: 'Monitor de signos vitales no enciende.', status: 'Pendiente', assignedTo: '' },
+            { id: 105, priority: 'Media', location: 'Laboratorio', equipment: 'Ventilador-9', description: 'Ruido anormal en el ventilador principal.', status: 'Asignada', assignedTo: 'Juan Perez' },
+            { id: 106, priority: 'Media', location: 'CAPS Sur', equipment: 'Puerta Principal', description: 'Cierre defectuoso de puerta de acceso.', status: 'Asignada', assignedTo: 'Carlos Gomez' },
+            { id: 107, priority: 'Baja', location: 'Oficina 10', equipment: 'Teclado-1', description: 'Teclado con teclas pegajosas.', status: 'Pendiente', assignedTo: '' },
+        ];
+
+        let technicians = [
+            { name: 'Juan Perez', specialty: 'Climatización/HVAC', tasksCount: 0, isAvailable: true },
+            { name: 'Carlos Gomez', specialty: 'Electricidad', tasksCount: 0, isAvailable: true },
+            { name: 'Maria Lopez', specialty: 'Fontanería', tasksCount: 0, isAvailable: true },
+            { name: 'Ana Ruiz', specialty: 'Obra Civil', tasksCount: 0, isAvailable: true },
+            { name: 'Ricardo Sanz', specialty: 'Electromecánica', tasksCount: 0, isAvailable: true },
+            { name: 'Elena Torres', specialty: 'IT/Sistemas', tasksCount: 0, isAvailable: true },
+        ];
+
+        // --- 2. Referencias y Variables de Estado ---
+        const taskListBody = document.getElementById('taskListBody');
+        const technicianStatusList = document.getElementById('technicianStatusList');
+        const kpiPendingCount = document.getElementById('kpi-pending-count');
+        const kpiAssignedCount = document.getElementById('kpi-assigned-count');
+        const kpiTechniciansStatus = document.getElementById('kpi-technicians-status');
+
+        const modal = document.getElementById('assignmentModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const technicianSelect = document.getElementById('technicianSelect');
+        const assignmentForm = document.getElementById('assignmentForm');
+        const assignmentMessage = document.getElementById('assignmentMessage');
+
+        // Referencias para los filtros
+        const filterPendingBtn = document.getElementById('filter-pending');
+        const filterAssignedBtn = document.getElementById('filter-assigned');
+        const countPending = document.getElementById('count-pending');
+        const countAssigned = document.getElementById('count-assigned');
+        const mainSectionTitle = document.getElementById('main-section-title');
+
+        let currentFilter = 'Pendiente'; // Estado inicial del filtro
+
+        // --- 3. Funciones de Renderizado ---
+
+        function renderKpis() {
+            // Recalcular conteos totales (para KPIs y contadores de pestañas)
+            const pendingCount = tasks.filter(t => t.status === 'Pendiente').length;
+            const assignedCount = tasks.filter(t => t.status === 'Asignada').length;
+
+            // Contar técnicos disponibles (la carga se calcula en updateTechnicianStatus)
+            const totalTechs = technicians.length;
+            const availableTechs = technicians.filter(tech => tech.tasksCount === 0).length;
+            const occupiedTechs = totalTechs - availableTechs;
+
+            // Actualizar KPIs del dashboard
+            kpiPendingCount.textContent = pendingCount;
+            kpiAssignedCount.textContent = assignedCount;
+            kpiTechniciansStatus.textContent = `${occupiedTechs} / ${totalTechs}`;
+
+            // Actualizar contadores de pestañas
+            countPending.textContent = pendingCount;
+            countAssigned.textContent = assignedCount;
+        }
+
+        function updateTechnicianStatus() {
+            // 1. Reiniciar y calcular el conteo de tareas asignadas
+            technicians.forEach(tech => tech.tasksCount = 0);
+
+            tasks.filter(t => t.status === 'Asignada').forEach(assignedTask => {
+                const tech = technicians.find(t => t.name === assignedTask.assignedTo);
+                if (tech) {
+                    tech.tasksCount++;
+                }
+            });
+
+            // 2. Actualizar el listado en el sidebar
+            technicianStatusList.innerHTML = '';
+
+            // Ordenar por carga de trabajo (de mayor a menor)
+            technicians.sort((a, b) => b.tasksCount - a.tasksCount);
+
+            technicians.forEach(tech => {
+                const listItem = document.createElement('li');
+                const availabilityText = tech.tasksCount === 0 ? 'Disponible' : `${tech.tasksCount} tareas`;
+                const style = tech.tasksCount >= 3 ? 'color: var(--color-urgencia-alta); font-weight: bold;' : '';
+
+                listItem.innerHTML = `${tech.name} (${tech.specialty}): <span style="${style}">${availabilityText}</span>`;
+                technicianStatusList.appendChild(listItem);
+            });
+
+            // Los KPIs se actualizan en renderKpis()
+        }
+
+        function renderTasks() {
+            taskListBody.innerHTML = '';
+
+            // 1. Aplicar filtro
+            const filteredTasks = tasks.filter(task => task.status === currentFilter);
+
+            // 2. Renderizar filas
+            filteredTasks.forEach(task => {
+                const row = taskListBody.insertRow();
+                const priorityClass = task.priority === 'Alta' ? 'urgencia-alta' :
+                    task.priority === 'Media' ? 'urgencia-media' :
+                        'urgencia-baja';
+
+                let actionContent = '';
+                let assignedToContent = '';
+
+                if (task.status === 'Pendiente') {
+                    actionContent = `<button class="action-button" onclick="openAssignmentModal(${task.id})">Asignar</button>`;
+                    assignedToContent = 'N/A';
+                } else if (task.status === 'Asignada') {
+                    // Botón de ejemplo para tareas asignadas (desactivado en esta simulación)
+                    actionContent = `<button class="action-button" style="background-color: var(--color-secondary);" disabled>Ver Detalle</button>`;
+                    assignedToContent = `<span style="font-weight: 600;">${task.assignedTo}</span>`;
+                }
+
+
+                row.innerHTML = `
+                    <td>${task.id}</td>
+                    <td><span class="${priorityClass}">${task.priority}</span></td>
+                    <td>${task.equipment}</td>
+                    <td>${task.location}</td>
+                    <td>${task.description}</td>
+                    <td>${assignedToContent}</td>
+                    <td>${actionContent}</td>
+                `;
+            });
+
+            // 3. Actualizar paneles laterales y KPIs
+            updateTechnicianStatus();
+            renderKpis();
+        }
+
+        function changeFilter(newFilter) {
+            if (currentFilter !== newFilter) {
+                currentFilter = newFilter;
+
+                // 1. Actualizar estilos de los botones
+                filterPendingBtn.classList.remove('active-tab');
+                filterAssignedBtn.classList.remove('active-tab');
+
+                if (newFilter === 'Pendiente') {
+                    filterPendingBtn.classList.add('active-tab');
+                    mainSectionTitle.textContent = 'Solicitudes Pendientes de Asignación';
+                } else {
+                    filterAssignedBtn.classList.add('active-tab');
+                    mainSectionTitle.textContent = 'Órdenes de Trabajo Asignadas';
+                }
+
+                // 2. Volver a renderizar la tabla con el nuevo filtro
+                renderTasks();
+            }
+        }
+
+        // --- 4. Funciones del Modal ---
+
+        function populateTechnicians() {
+            technicianSelect.innerHTML = '<option value="" disabled selected>-- Seleccione un Técnico --</option>';
+            // Ordenar por menos tareas para sugerir la asignación óptima
+            const sortedTechs = [...technicians].sort((a, b) => a.tasksCount - b.tasksCount);
+
+            sortedTechs.forEach(tech => {
+                const option = document.createElement('option');
+                option.value = tech.name;
+                option.textContent = `${tech.name} (Especialidad: ${tech.specialty}, Carga: ${tech.tasksCount} tareas)`;
+                technicianSelect.appendChild(option);
+            });
+        }
+
+        function openAssignmentModal(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            // Cargar datos en el modal
+            document.getElementById('modalTaskId').textContent = task.id;
+            document.getElementById('modalTaskDesc').textContent = task.description;
+            document.getElementById('currentTaskId').value = task.id;
+            assignmentMessage.style.display = 'none'; // Ocultar mensaje de éxito previo
+
+            // Recargar selector de técnicos para mostrar carga de trabajo actualizada
+            populateTechnicians();
+
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // --- 5. Lógica de Asignación (Simulación del Backend) ---
+
+        assignmentForm.onsubmit = function (event) {
+            event.preventDefault();
+            const selectedTechnician = technicianSelect.value;
+            const taskId = parseInt(document.getElementById('currentTaskId').value);
+
+            if (!selectedTechnician) return;
+
+            // Busca la tarea y actualiza su estado (simulación de la escritura en la DB)
+            const taskIndex = tasks.findIndex(t => t.id === taskId);
+            if (taskIndex !== -1) {
+                tasks[taskIndex].assignedTo = selectedTechnician;
+                tasks[taskIndex].status = 'Asignada';
+
+                // Simulación de respuesta exitosa
+                assignmentMessage.textContent = `✅ Tarea ${taskId} asignada a ${selectedTechnician}.`;
+                assignmentMessage.style.display = 'block';
+            }
+
+            // Simular cierre del modal y recarga de la tabla después de un pequeño delay
+            setTimeout(() => {
+                closeModal();
+                // Si la tarea se asigna, lo más probable es que el filtro 'Pendiente' no la muestre
+                // Por eso, es bueno forzar un cambio de filtro o un re-renderizado
+                renderTasks();
+            }, 1000);
+        }
+
+        // Event Listeners para cerrar el modal
+        closeModalBtn.onclick = closeModal;
+        window.onclick = function (event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // --- 6. Funcionalidad de UX (Paleta y Dark Mode) ---
+
         document.addEventListener('DOMContentLoaded', () => {
             const paletteRadios = document.querySelectorAll('input[name="palette"]');
             const darkModeToggle = document.getElementById('dark-mode-toggle');
-            const root = document.documentElement;
             const body = document.body;
 
-            const palettes = {
-                professional: {
-                    '--color-primary': '#007bff',
-                    '--color-secondary': '#6c757d',
-                    '--color-background': '#f4f7f9',
-                    '--color-card-background': '#ffffff',
-                    '--color-text': '#343a40',
-                    '--color-light-text': '#555',
-                    '--color-border': '#dee2e6',
-                    '--color-table-header-bg': '#f8f9fa',
-                    '--color-hover-bg': '#e9ecef',
-                    '--color-urgencia-alta': '#dc3545',
-                    '--color-urgencia-media': '#ffc107',
-                    '--color-urgencia-baja': '#28a745'
-                },
-                organic: {
-                    '--color-primary': '#1a945b',
-                    '--color-secondary': '#6f7a85',
-                    '--color-background': '#fbfbfb',
-                    '--color-card-background': '#ffffff',
-                    '--color-text': '#2d3436',
-                    '--color-light-text': '#5a6268',
-                    '--color-border': '#e5e8e9',
-                    '--color-table-header-bg': '#f0f2f5',
-                    '--color-hover-bg': '#eaf0e6',
-                    '--color-urgencia-alta': '#e74c3c',
-                    '--color-urgencia-media': '#f39c12',
-                    '--color-urgencia-baja': '#2ecc71'
-                }
-            };
-
             function applyPalette(paletteName) {
-                const colors = palettes[paletteName];
-                for (const [key, value] of Object.entries(colors)) {
-                    root.style.setProperty(key, value);
+                body.classList.remove('professional-palette', 'organic-palette');
+                if (paletteName !== 'professional') {
+                    body.classList.add(`${paletteName}-palette`);
+                }
+                // Si el dark mode está activo, se re-aplica el estilo CSS
+                if (darkModeToggle.checked) {
+                    applyDarkModeStyles(true);
+                } else {
+                    applyDarkModeStyles(false);
+                }
+            }
+
+            function applyDarkModeStyles(isDark) {
+                if (isDark) {
+                    body.classList.add('dark-mode');
+                } else {
+                    body.classList.remove('dark-mode');
                 }
             }
 
@@ -419,16 +798,23 @@
             });
 
             darkModeToggle.addEventListener('change', (event) => {
-                if (event.target.checked) {
-                    body.classList.add('dark-mode');
-                } else {
-                    body.classList.remove('dark-mode');
-                }
+                applyDarkModeStyles(event.target.checked);
             });
 
-            // Set initial palette on load
+            // Event listeners para los filtros
+            filterPendingBtn.addEventListener('click', () => changeFilter('Pendiente'));
+            filterAssignedBtn.addEventListener('click', () => changeFilter('Asignada'));
+
+            // Set initial state
             applyPalette('professional');
+
+            // --- INICIALIZACIÓN DE LA APLICACIÓN DE MANTENIMIENTO ---
+            renderTasks();
+            // --------------------------------------------------------
         });
+
+        // Hacemos que la función sea global para que el botón en el HTML pueda llamarla.
+        window.openAssignmentModal = openAssignmentModal;
     </script>
 
 </body>
