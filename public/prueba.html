@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software, Soporte y Garantías - ScreamTech</title>
+    <meta name="description"
+        content="ScreamTech ofrece desarrollo de software a medida con  Node, soporte técnico proactivo y garantías oficiales de EXO, X-VIEW, PC-BOX, LEVEL UP y CORADIR. Su socio tecnológico integral.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter (sitio) y Monoton (logo) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Monoton&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Configuración de Tailwind */
+        :root {
+            --primary: #4f46e5;
+            /* Indigo-600 */
+            --secondary: #10b981;
+            /* Emerald-500 */
+            --dark: #1f2937;
+            /* Gray-800 */
+        }
+
+        /* Aplicar fuente Inter a todo el cuerpo */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f9fafb;
+            /* Fondo muy claro */
+        }
+
+        /* ESTILO PERSONALIZADO DEL LOGO */
+        .logo-custom {
+            font-family: 'Monoton', cursive;
+            /* Fuente audaz y única */
+            font-size: 2.5rem;
+            /* Más grande */
+            color: var(--primary);
+            /* Color principal */
+            line-height: 1;
+            text-shadow: 2px 2px 0 #0f172a;
+            /* Sombra para que destaque */
+            transition: all 0.3s ease;
+        }
+
+        /* Contenedor central (max width en pantallas grandes) */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Estilo para las secciones de padding */
+        .section-padding {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+
+        /* Estilo para el Hero Section */
+        .hero {
+            background-color: var(--dark);
+            background-image: linear-gradient(135deg, rgba(31, 41, 55, 0.8) 0%, rgba(54, 69, 79, 0.8) 100%), url('fondo2.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Estilos de botones primarios */
+        .btn-primary,
+        .btn-secondary {
+            display: inline-block;
+            padding: 0.75rem 1.75rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: #3730a3;
+            /* Indigo-700 */
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+            margin-right: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: #059669;
+            /* Emerald-600 */
+        }
+
+        .btn-outline {
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Encabezados y texto */
+        h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .intro-text,
+        .outro-text {
+            max-width: 800px;
+            margin: 0.5rem auto 2.5rem auto;
+            text-align: center;
+            color: #4b5563;
+            /* Gray-600 */
+        }
+
+        /* Estilo de Tarjetas y Grids */
+        .q-card,
+        .servicio-card,
+        .proyecto-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            height: 100%;
+            /* Asegura que todas tengan la misma altura */
+        }
+
+        .q-card:hover,
+        .servicio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .q-card i,
+        .servicio-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .servicio-card i {
+            color: var(--primary);
+        }
+
+        .servicio-card h3,
+        .proyecto-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        .servicio-card ul {
+            margin-top: 1rem;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .servicio-card li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            color: #4b5563;
+        }
+
+        .servicio-card li i {
+            font-size: 1rem;
+            color: var(--secondary);
+            margin-right: 0.5rem;
+        }
+
+        .servicio-card .btn-outline {
+            margin-top: 1.5rem;
+            display: block;
+            text-align: center;
+        }
+
+        /* Portafolio (Imágenes y Tarjetas) */
+        .proyecto-card .project-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 200px;
+            background-color: #4f46e51a;
+            /* Indigo claro para el fondo */
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 4rem;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .proyecto-card:hover .project-icon {
+            color: #3730a3;
+            /* Indigo más oscuro al pasar el mouse */
+        }
+
+        .proyecto-card h3 {
+            margin-top: 0;
+        }
+
+        /* Estilos para la sección de Partners */
+        .partner-logo {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            height: 40px;
+            /* Altura uniforme para todos */
+            object-fit: contain;
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- HEADER (Navegación Fija) -->
+    <header class="header sticky top-0 z-50 bg-white shadow-md">
+        <div class="container flex items-center justify-between py-4">
+            <!-- LOGO ACTUALIZADO CON FUENTE MONOTON -->
+            <a href="/" class="logo logo-custom text-gray-900">ScreamTech</a>
+            <nav class="hidden md:block">
+                <ul class="nav-list flex space-x-6 items-center">
+                    <li><a href="#hero" class="text-gray-600 hover:text-indigo-600 transition duration-150">Inicio</a>
+                    </li>
+                    <li><a href="#quienes-somos"
+                            class="text-gray-600 hover:text-indigo-600 transition duration-150">Quiénes Somos</a></li>
+                    <li><a href="#servicios"
+                            class="text-gray-600 hover:text-indigo-600 transition duration-150">Servicios</a></li>
+                    <li><a href="#partners"
+                            class="text-gray-600 hover:text-indigo-600 transition duration-150">Partners</a></li>
+                    <li><a href="#portafolio"
+                            class="text-gray-600 hover:text-indigo-600 transition duration-150">Portafolio</a></li>
+                    <li><a href="#contacto" class="btn btn-primary text-sm shadow-lg">Contacto</a></li>
+                </ul>
+            </nav>
+            <!-- Menú hamburguesa para móvil (no funcional en este archivo estático, pero estructura visible) -->
+            <button class="md:hidden text-gray-700 text-xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <h1 class="text-white">Su Socio Tecnológico Integral:</h1>
+            <h2 class="text-indigo-200">Desde el Código hasta el Hardware, la Solución Completa.</h2>
+            <p class="text-xl mb-8 text-gray-300">Especialistas en Desarrollo de Software a Medida (Node.js) ,
+                Soporte Técnico Proactivo y Garantías Oficiales EXO y más.</p>
+            <div class="mt-8 flex justify-center space-x-4">
+                <a href="#servicios" class="btn btn-secondary">Conozca Nuestros Servicios</a>
+                <a href="#contacto" class="btn btn-primary">Solicitar Presupuesto</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. QUIÉNES SOMOS (Los 3 Pilares) -->
+    <section id="quienes-somos" class="quienes-somos section-padding bg-gray-50">
+        <div class="container">
+            <h2>Quiénes Somos</h2>
+            <p class="intro-text">En ScreamTech , somos más que un proveedor de servicios; somos su socio
+                tecnológico estratégico . Nuestro compromiso es asegurar que su infraestructura y soluciones digitales
+                operen con máxima eficiencia y confiabilidad.</p>
+
+            <div class="quienes-somos-grid grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+                <div class="q-card text-center">
+                    <i class="fas fa-handshake mx-auto"></i>
+                    <h3 class="font-bold">Visión 360°</h3>
+                    <p class="text-gray-600">Integrados en el corazón de la tecnología, ofrecemos una perspectiva
+                        completa que abarca desde la creación de software inteligente hasta el mantenimiento preventivo
+                        del hardware, garantizando una sinergia perfecta en su ecosistema digital.</p>
+                </div>
+                <div class="q-card text-center">
+                    <i class="fas fa-shield-alt mx-auto"></i>
+                    <h3 class="font-bold">Confianza y Respaldo</h3>
+                    <p class="text-gray-600">Con años de experiencia y la representación oficial de marcas líderes como
+                        EXO y otras (ver Partners), brindamos la seguridad y el soporte que su negocio necesita.</p>
+                </div>
+                <div class="q-card text-center">
+                    <i class="fas fa-lightbulb mx-auto"></i>
+                    <h3 class="font-bold">Innovación y Experiencia</h3>
+                    <p class="text-gray-600">Nuestro equipo de expertos, con profunda experiencia en desarrollo de
+                        software (Node.js) , infraestructura y soporte técnico, está listo para impulsar su negocio
+                        hacia el futuro con soluciones a medida y un servicio excepcional.</p>
+                </div>
+            </div>
+            <p class="outro-text mt-10">Nos enorgullece ser el pilar tecnológico que su empresa necesita para crecer y
+                superar los desafíos del mañana.</p>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: PARTNERS OFICIALES -->
+    <section id="partners" class="partners section-padding bg-white">
+        <div class="container">
+            <h2>Nuestros Partners Oficiales</h2>
+            <p class="intro-text">Trabajamos como servicio técnico oficial y representantes directos de las marcas más
+                importantes, garantizando repuestos y soporte de primera mano.</p>
+            <div
+                class="partners-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 mt-10 items-center justify-items-center">
+                <!-- Usamos Placeholders para simular los logos con el nombre de la marca -->
+                <img src="https://placehold.co/150x50/f0f0f0/1f2937?text=EXO" alt="Logo EXO" class="partner-logo">
+                <img src="https://placehold.co/150x50/f0f0f0/1f2937?text=X-VIEW" alt="Logo X-VIEW" class="partner-logo">
+                <img src="https://placehold.co/150x50/f0f0f0/1f2937?text=PC-BOX" alt="Logo PC-BOX" class="partner-logo">
+                <img src="https://placehold.co/150x50/f0f0f0/1f2937?text=LEVEL+UP" alt="Logo LEVEL UP"
+                    class="partner-logo">
+                <img src="https://placehold.co/150x50/f0f0f0/1f2937?text=CORADIR" alt="Logo CORADIR"
+                    class="partner-logo">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECCIÓN DE SERVICIOS (Lo que hacemos) -->
+    <section id="servicios" class="servicios section-padding bg-gray-50">
+        <div class="container">
+            <h2>Lo que Hacemos por Usted</h2>
+            <p class="intro-text">En ScreamTech, transformamos sus necesidades en soluciones tangibles y eficientes.
+                Nuestros servicios se centran en tres pilares fundamentales que garantizan la salud tecnológica de su
+                negocio.</p>
+
+            <div class="servicios-grid grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+                <!-- SERVICIO 1: SOFTWARE DEVELOPMENT (Node.js) -->
+                <div class="servicio-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Desarrollo de Software a Medida</h3>
+                    <p>Somos programadores apasionados. Especializados en Node para backends robustos y
+                        HTML/CSS para interfaces intuitivas, creamos:</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Aplicaciones Web Escalables: Sistemas a medida que
+                            optimizan sus procesos internos y mejoran la interacción con sus clientes.</li>
+                        <li><i class="fas fa-check-circle"></i> APIs y Microservicios: Desarrollo de arquitecturas
+                            eficientes para integrar sus sistemas y potenciar su infraestructura.</li>
+                        <li><i class="fas fa-check-circle"></i> Consultoría y Arquitectura: Asesoramiento experto
+                            para definir la mejor estrategia tecnológica para sus proyectos.</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-outline">¡Desarrollemos su Idea!</a>
+                </div>
+
+                <!-- SERVICIO 2: SOPORTE TÉCNICO -->
+                <div class="servicio-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Soporte Técnico Especializado</h3>
+                    <p>Aseguramos la continuidad operativa de su empresa con un servicio proactivo y resolutivo:</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Mantenimiento Preventivo y Correctivo: Hardware,
+                            software y redes siempre en óptimas condiciones.</li>
+                        <li><i class="fas fa-check-circle"></i> Asistencia Remota y On-site: Soluciones rápidas y
+                            efectivas, esté donde esté.</li>
+                        <li><i class="fas fa-check-circle"></i> Gestión de Infraestructura: Optimización de
+                            servidores (incluyendo entornos Linux ) y redes para máximo rendimiento y seguridad.</li>
+                    </ul>
+                    <a href="#contacto" class="btn btn-outline">Necesito Soporte Ahora</a>
+                </div>
+
+                <!-- SERVICIO 3: GARANTÍAS OFICIALES (TEXTO ACTUALIZADO) -->
+                <div class="servicio-card">
+                    <i class="fas fa-certificate"></i>
+                    <h3>Garantías y Representación Oficial</h3>
+                    <p>Somos su enlace directo con los fabricantes líderes para un servicio de calidad garantizada.
+                        Somos Servicio Técnico Oficial de:</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> EXO, X-VIEW, PC-BOX, LEVEL UP, CORADIR y más.</li>
+                        <li><i class="fas fa-check-circle"></i> Servicio Técnico Certificado: Reparaciones bajo
+                            garantía con repuestos originales.</li>
+                        <li><i class="fas fa-check-circle"></i> Gestión de Garantías: Tramitación eficiente y
+                            asesoramiento en la compra de equipos con respaldo oficial.</li>
+                    </ul>
+                    <a href="#partners" class="btn btn-outline">Ver Marcas Oficiales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PORTAFOLIO DE SOFTWARE (ACTUALIZADO CON TUS PROYECTOS) -->
+    <section id="portafolio" class="portafolio section-padding">
+        <div class="container">
+            <h2>Nuestro Portafolio de Software</h2>
+            <p class="intro-text">Casos de éxito que reflejan nuestra especialización en soluciones empresariales
+                escalables y sistemas de adquisición de datos industriales con Node .</p>
+            <div class="portafolio-grid grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+                <div class="proyecto-card">
+                    <!-- ICONO: Relacionado con gestión y finanzas (bolsa/gráfico) -->
+                    <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Plataforma CRM y de Soporte Técnico</h3>
+                    <p class="text-gray-600">Desarrollo de una solución web integral para la gestión de clientes,
+                        seguimiento del ciclo de ventas y administración de tickets de soporte técnico . Backend
+                        robusto construido con Node y arquitectura modular.</p>
+                    <!-- <a href="#" class="btn btn-outline mt-4">Ver Detalle</a> REMOVIDO -->
+                </div>
+                <div class="proyecto-card">
+                    <!-- ICONO: Relacionado con industria e IoT (fábrica/chip) -->
+                    <div class="project-icon"><i class="fas fa-industry"></i></div>
+                    <h3>Sistema IoT de Monitoreo Industrial</h3>
+                    <p class="text-gray-600">Implementación de un sistema de recolección de datos de dispositivos
+                        Arduino en una fábrica. El backend utiliza Node para procesar, registrar (registro de
+                        datos) y visualizar la información en tiempo real, optimizando la producción.</p>
+                    <!-- <a href="#" class="btn btn-outline mt-4">Ver Detalle</a> REMOVIDO -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CTA FINAL -->
+    <section class="cta-final section-padding bg-indigo-700 text-center">
+        <div class="container">
+            <h2 class="text-white">¿Listo para Potenciar su Negocio con Tecnología?</h2>
+            <p class="text-indigo-200 text-lg mb-8">Dé el siguiente paso. Hablemos de sus necesidades y cómo podemos
+                ayudarle a crecer.</p>
+            <a href="#contacto" class="btn btn-secondary shadow-xl">¡Contáctenos Hoy Mismo!</a>
+        </div>
+    </section>
+
+    <!-- 6. CONTACTO -->
+    <section id="contacto" class="contacto section-padding bg-white">
+        <div class="container">
+            <h2>Contacto</h2>
+            <p class="intro-text">Estamos listos para escuchar sus desafíos y ofrecerle las mejores soluciones.</p>
+            <div class="contact-info grid grid-cols-1 md:grid-cols-3 gap-8 text-center my-10">
+                <div class="p-4 rounded-xl shadow-md">
+                    <i class="fas fa-phone-alt text-2xl text-indigo-600 mb-2"></i>
+                    <p class="font-semibold">Teléfono:266-4666832 - 266-4259849</p>
+                </div>
+                <div class="p-4 rounded-xl shadow-md">
+                    <i class="fas fa-envelope text-2xl text-indigo-600 mb-2"></i>
+                    <p class="font-semibold">Email: <a href="mailto:[tu_email]"
+                            class="text-indigo-600 hover:underline">info@screamtech.com.ar</a></p>
+                </div>
+                <div class="p-4 rounded-xl shadow-md">
+                    <i class="fas fa-map-marker-alt text-2xl text-indigo-600 mb-2"></i>
+                    <p class="font-semibold">Dirección: Ejercito de los andes 344 este (Barrio grafico)</p>
+                </div>
+            </div>
+
+            <!-- FORMULARIO DE CONTACTO -->
+            <!--  <form action="/send-message" method="POST"
+                class="contact-form max-w-xl mx-auto p-8 bg-gray-50 rounded-xl shadow-2xl border border-gray-200">
+                <input type="text" name="nombre" placeholder="Su Nombre" required
+                    class="w-full p-3 mb-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                <input type="email" name="email" placeholder="Su Email" required
+                    class="w-full p-3 mb-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                <input type="text" name="asunto" placeholder="Asunto"
+                    class="w-full p-3 mb-4 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                <textarea name="mensaje" placeholder="Su Mensaje" rows="5" required
+                    class="w-full p-3 mb-6 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                <button type="submit" class="btn btn-primary w-full">Enviar Mensaje</button>
+            </form> -->
+
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="footer bg-gray-900 text-white py-8">
+        <div class="container flex flex-col md:flex-row justify-between items-center text-sm">
+            <p class="mb-4 md:mb-0">&copy; 2015 ScreamTech. Todos los derechos reservados.</p>
+            <!-- <div class="social-links space-x-4 text-lg">
+                <a href="#" target="_blank" class="hover:text-indigo-400 transition"><i
+                        class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank" class="hover:text-indigo-400 transition"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank" class="hover:text-indigo-400 transition"><i
+                        class="fab fa-linkedin-in"></i></a>
+            </div> -->
+        </div>
+    </footer>
+
+    <!-- JavaScript para Smooth Scrolling (ya estaba en tu código original) -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
