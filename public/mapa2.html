@@ -604,6 +604,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <script>
         // GeoJSON simplificado de San Luis (coordenadas reales aproximadas)
+
         const sanLuisGeoJSON = {
             "type": "FeatureCollection",
             "features": [
@@ -653,7 +654,11 @@
                     "geometry": {
                         "type": "Polygon",
                         "coordinates": [[
-                            [-66.80, -32.90], [-66.25, -32.90], [-66.25, -33.50], [-66.80, -33.50], [-66.80, -32.90]
+                            [-66.8, -31.8], // 1. Noroeste (Longitud Oeste, Latitud menos negativa = Más al Norte)
+                            [-66.2, -31.8], // 2. Noreste
+                            [-66.2, -33.0], // 3. Sureste
+                            [-66.8, -33.0], // 4. Suroeste
+                            [-66.8, -31.8]  // 5. Cierre
                         ]]
                     }
                 },
@@ -699,7 +704,7 @@
                 }
             ]
         };
-
+        const GEOJSON_URL = './sanluis_departamentos_reales.json';
         // Información de departamentos
         const departmentsInfo = {
             'capital': { name: 'Capital', coordinator: 'Dr. Juan Pérez', population: 204186, area: 1072, color: '#3b82f6' },
@@ -710,7 +715,9 @@
             'belgrano': { name: 'Belgrano', coordinator: 'Dra. Laura Díaz', population: 5048, area: 8013, color: '#14b8a6' },
             'libertador': { name: 'Libertador Gral. San Martín', coordinator: 'Dra. Patricia Sánchez', population: 53754, area: 14184, color: '#06b6d4' },
             'chacabuco': { name: 'Chacabuco', coordinator: 'Dr. Miguel Ruiz', population: 7235, area: 16384, color: '#f97316' },
-            'coronel-pringles': { name: 'Coronel Pringles', coordinator: 'Dr. Alberto Gómez', population: 8956, area: 4520, color: '#ec4899' }
+            'coronel-pringles': { name: 'Coronel Pringles', coordinator: 'Dr. Alberto Gómez', population: 8956, area: 4520, color: '#ec4899' },
+            'dupuy': { name: 'Gober. Dupuy', coordinator: 'Lic. Paula Ríos', population: 14710, area: 49496, color: '#7e22ce' } // ID: 'dupuy'
+
         };
 
         // Datos de hospitales con ubicaciones reales
@@ -726,7 +733,10 @@
             { id: 9, department: 'junin', name: 'CAP Merlo', type: 'CAPs', maintenanceCount: 2, lat: -32.3400, lng: -65.0200 },
             { id: 10, department: 'ayacucho', name: 'Hospital Luján', type: 'Hospital', maintenanceCount: 0, lat: -32.3900, lng: -66.3000 },
             { id: 11, department: 'chacabuco', name: 'Hospital Concarán', type: 'Hospital', maintenanceCount: 3, lat: -32.5700, lng: -65.2400 },
-            { id: 12, department: 'belgrano', name: 'Hospital Villa Larca', type: 'Hospital', maintenanceCount: 1, lat: -33.7200, lng: -66.6200 }
+            { id: 12, department: 'belgrano', name: 'Hospital Villa Larca', type: 'Hospital', maintenanceCount: 1, lat: -33.7200, lng: -66.6200 },
+            { id: 13, department: 'dupuy', name: 'CAP Nueva Galia', type: 'CAPs', maintenanceCount: 1, lat: -34.7800, lng: -65.3400 },
+            { id: 14, department: 'dupuy', name: 'Hospital Buenes Aires', type: 'Hospital', maintenanceCount: 0, lat: -35.2500, lng: -66.1100 }
+
         ];
 
         let map, currentView = 'overview';
@@ -754,7 +764,7 @@
             }, 500);
         }
 
-        function loadGeoJSON() {
+        /* function loadGeoJSON() {
             geoJsonLayer = L.geoJSON(sanLuisGeoJSON, {
                 style: function (feature) {
                     const deptId = feature.properties.id;
@@ -792,6 +802,65 @@
                     }
                 }
             }).addTo(map);
+        } */
+        // Reemplaza esta función
+        function loadGeoJSON() {
+            // ELIMINA: geoJsonLayer = L.geoJSON(sanLuisGeoJSON, { ... })
+            // Y REEMPLAZA POR ESTO:
+
+            fetch(GEOJSON_URL)
+                .then(response => {
+                    if (!response.ok) {
+                        // Si la ruta es incorrecta (Error 404), verás este error
+                        throw new Error(`Fallo en la carga HTTP: ${response.status}. ¿Está el archivo sanluis_departamentos_reales.json en la carpeta correcta?`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Ahora 'data' contiene el GeoJSON REAL
+                    geoJsonLayer = L.geoJSON(data, {
+                        style: function (feature) {
+                            // El resto de tu lógica de estilo funciona igual
+                            const deptId = feature.properties.id;
+                            const info = departmentsInfo[deptId];
+                            return {
+                                color: info ? info.color : '#3b82f6',
+                                fillColor: info ? info.color : '#3b82f6',
+                                fillOpacity: 0.2,
+                                weight: 2
+                            };
+                        },
+                        onEachFeature: function (feature, layer) {
+                            // El resto de tu lógica de interactividad también funciona
+                            const deptId = feature.properties.id;
+                            const info = departmentsInfo[deptId];
+
+                            if (info) {
+                                departmentLayers[deptId] = layer;
+
+                                layer.on('click', () => showDepartmentDialog(deptId));
+                                layer.on('mouseover', function () {
+                                    this.setStyle({ fillOpacity: 0.4 });
+                                });
+                                layer.on('mouseout', function () {
+                                    this.setStyle({ fillOpacity: currentDepartment === deptId ? 0.3 : 0.2 });
+                                });
+
+                                const center = layer.getBounds().getCenter();
+                                L.marker(center, {
+                                    icon: L.divIcon({
+                                        className: 'department-label',
+                                        html: `<div style="background: rgba(255,255,255,0.95); padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; color: ${info.color}; box-shadow: 0 2px 8px rgba(0,0,0,0.15); white-space: nowrap; border: 2px solid ${info.color};">${info.name}</div>`,
+                                        iconSize: [120, 40]
+                                    })
+                                }).addTo(map);
+                            }
+                        }
+                    }).addTo(map);
+                })
+                .catch(error => {
+                    console.error('Error al cargar el GeoJSON REAL de San Luis:', error);
+                });
         }
 
         function addHospitalMarkers() {
