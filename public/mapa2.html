@@ -704,38 +704,50 @@
                 }
             ]
         };
-        const GEOJSON_URL = './sanluis_departamentos_reales.json';
+        const GEOJSON_URL = './mapa_prueba.json' // './sanluis_departamentos_reales.json';
         // Información de departamentos
+        /*     const departmentsInfo = {
+                'capital': { name: 'Capital', coordinator: 'Dr. Juan Pérez', population: 204186, area: 1072, color: '#3b82f6' },
+                'pringles': { name: 'Pringles', coordinator: 'Dra. María González', population: 3454, area: 5650, color: '#8b5cf6' },
+                'pedernera': { name: 'Pedernera', coordinator: 'Dr. Fernando Castro', population: 115665, area: 7928, color: '#6366f1' },
+                'junin': { name: 'Junín', coordinator: 'Dra. Ana López', population: 17157, area: 6445, color: '#f59e0b' },
+                'ayacucho': { name: 'Ayacucho', coordinator: 'Dr. Roberto Martínez', population: 20562, area: 9936, color: '#10b981' },
+                'belgrano': { name: 'Belgrano', coordinator: 'Dra. Laura Díaz', population: 5048, area: 8013, color: '#14b8a6' },
+                'libertador': { name: 'Libertador Gral. San Martín', coordinator: 'Dra. Patricia Sánchez', population: 53754, area: 14184, color: '#06b6d4' },
+                'chacabuco': { name: 'Chacabuco', coordinator: 'Dr. Miguel Ruiz', population: 7235, area: 16384, color: '#f97316' },
+                'coronel-pringles': { name: 'Coronel Pringles', coordinator: 'Dr. Alberto Gómez', population: 8956, area: 4520, color: '#ec4899' },
+                'dupuy': { name: 'Gober. Dupuy', coordinator: 'Lic. Paula Ríos', population: 14710, area: 49496, color: '#7e22ce' } // ID: 'dupuy'
+    
+            }; */
+
         const departmentsInfo = {
-            'capital': { name: 'Capital', coordinator: 'Dr. Juan Pérez', population: 204186, area: 1072, color: '#3b82f6' },
-            'pringles': { name: 'Pringles', coordinator: 'Dra. María González', population: 3454, area: 5650, color: '#8b5cf6' },
-            'pedernera': { name: 'Pedernera', coordinator: 'Dr. Fernando Castro', population: 115665, area: 7928, color: '#6366f1' },
-            'junin': { name: 'Junín', coordinator: 'Dra. Ana López', population: 17157, area: 6445, color: '#f59e0b' },
-            'ayacucho': { name: 'Ayacucho', coordinator: 'Dr. Roberto Martínez', population: 20562, area: 9936, color: '#10b981' },
-            'belgrano': { name: 'Belgrano', coordinator: 'Dra. Laura Díaz', population: 5048, area: 8013, color: '#14b8a6' },
-            'libertador': { name: 'Libertador Gral. San Martín', coordinator: 'Dra. Patricia Sánchez', population: 53754, area: 14184, color: '#06b6d4' },
-            'chacabuco': { name: 'Chacabuco', coordinator: 'Dr. Miguel Ruiz', population: 7235, area: 16384, color: '#f97316' },
-            'coronel-pringles': { name: 'Coronel Pringles', coordinator: 'Dr. Alberto Gómez', population: 8956, area: 4520, color: '#ec4899' },
-            'dupuy': { name: 'Gober. Dupuy', coordinator: 'Lic. Paula Ríos', population: 14710, area: 49496, color: '#7e22ce' } // ID: 'dupuy'
+            'zona_1': { name: 'Zona 1', coordinator: 'Dr. Juan Pérez', population: 204186, area: 1072, color: '#3b82f6' },
+            'zona_2': { name: 'Zona 2', coordinator: 'Dra. María González', population: 3454, area: 5650, color: '#8b5cf6' },
+            'zona_3': { name: 'Zona 3', coordinator: 'Dr. Fernando Castro', population: 115665, area: 7928, color: '#6366f1' },
+            'zona_4': { name: 'Zona 4', coordinator: 'Dra. Ana López', population: 17157, area: 6445, color: '#f59e0b' },
+            'zona_7': { name: 'Zona 7', coordinator: 'Dr. Roberto Martínez', population: 20562, area: 9936, color: '#10b981' },
+            'APS_vm': { name: 'APS Villa mercedes', coordinator: 'Dra. Laura Díaz', population: 5048, area: 8013, color: '#14b8a6' },
+            'APS_sl': { name: 'APS San Luis', coordinator: 'Dra. Patricia Sánchez', population: 53754, area: 14184, color: '#06b6d4' }
 
         };
 
+
         // Datos de hospitales con ubicaciones reales
         const hospitalsData = [
-            { id: 1, department: 'capital', name: 'Hospital San Luis', type: 'Hospital', maintenanceCount: 2, lat: -33.3069, lng: -66.3377 },
-            { id: 2, department: 'capital', name: 'Laboratorio Central', type: 'Laboratorio', maintenanceCount: 0, lat: -33.2850, lng: -66.3300 },
-            { id: 3, department: 'capital', name: 'CAP Juana Koslay', type: 'CAPs', maintenanceCount: 5, lat: -33.2700, lng: -66.2900 },
-            { id: 4, department: 'capital', name: 'Hospital Privado San Luis', type: 'Hospital', maintenanceCount: 1, lat: -33.3100, lng: -66.3200 },
-            { id: 5, department: 'pedernera', name: 'Hospital Villa Mercedes', type: 'Hospital', maintenanceCount: 3, lat: -33.6753, lng: -65.4628 },
-            { id: 6, department: 'pedernera', name: 'CAP Villa Mercedes Norte', type: 'CAPs', maintenanceCount: 0, lat: -33.6600, lng: -65.4500 },
-            { id: 7, department: 'libertador', name: 'Hospital Santa Rosa del Conlara', type: 'Hospital', maintenanceCount: 4, lat: -32.3421, lng: -65.2028 },
-            { id: 8, department: 'pringles', name: 'Hospital La Toma', type: 'Hospital', maintenanceCount: 1, lat: -33.0500, lng: -65.6300 },
-            { id: 9, department: 'junin', name: 'CAP Merlo', type: 'CAPs', maintenanceCount: 2, lat: -32.3400, lng: -65.0200 },
-            { id: 10, department: 'ayacucho', name: 'Hospital Luján', type: 'Hospital', maintenanceCount: 0, lat: -32.3900, lng: -66.3000 },
-            { id: 11, department: 'chacabuco', name: 'Hospital Concarán', type: 'Hospital', maintenanceCount: 3, lat: -32.5700, lng: -65.2400 },
-            { id: 12, department: 'belgrano', name: 'Hospital Villa Larca', type: 'Hospital', maintenanceCount: 1, lat: -33.7200, lng: -66.6200 },
-            { id: 13, department: 'dupuy', name: 'CAP Nueva Galia', type: 'CAPs', maintenanceCount: 1, lat: -34.7800, lng: -65.3400 },
-            { id: 14, department: 'dupuy', name: 'Hospital Buenes Aires', type: 'Hospital', maintenanceCount: 0, lat: -35.2500, lng: -66.1100 }
+            { id: 1, department: 'APS_sl', name: 'Hospital San Luis', type: 'Hospital', maintenanceCount: 2, lat: -33.3069, lng: -66.3377 },
+            { id: 2, department: 'APS_sl', name: 'Laboratorio Central', type: 'Laboratorio', maintenanceCount: 0, lat: -33.2850, lng: -66.3300 },
+            { id: 3, department: 'APS_sl', name: 'CAP Juana Koslay', type: 'CAPs', maintenanceCount: 5, lat: -33.2700, lng: -66.2900 },
+            { id: 4, department: 'APS_sl', name: 'Hospital Privado San Luis', type: 'Hospital', maintenanceCount: 1, lat: -33.3100, lng: -66.3200 },
+            { id: 5, department: 'zona_1', name: 'Hospital Villa Mercedes', type: 'Hospital', maintenanceCount: 3, lat: -33.6753, lng: -65.4628 },
+            { id: 6, department: 'zona_1', name: 'CAP Villa Mercedes Norte', type: 'CAPs', maintenanceCount: 0, lat: -33.6600, lng: -65.4500 },
+            { id: 7, department: 'zona_2', name: 'Hospital Santa Rosa del Conlara', type: 'Hospital', maintenanceCount: 4, lat: -32.3421, lng: -65.2028 },
+            { id: 8, department: 'zona_3', name: 'Hospital La Toma', type: 'Hospital', maintenanceCount: 1, lat: -33.0500, lng: -65.6300 },
+            { id: 9, department: 'zona_4', name: 'CAP Merlo', type: 'CAPs', maintenanceCount: 2, lat: -32.3400, lng: -65.0200 },
+            { id: 10, department: 'zona_7', name: 'Hospital Luján', type: 'Hospital', maintenanceCount: 0, lat: -32.3900, lng: -66.3000 },
+            { id: 11, department: 'zona_7', name: 'Hospital Concarán', type: 'Hospital', maintenanceCount: 3, lat: -32.5700, lng: -65.2400 },
+            { id: 12, department: 'zona_7', name: 'Hospital Villa Larca', type: 'Hospital', maintenanceCount: 1, lat: -33.7200, lng: -66.6200 },
+            { id: 13, department: 'APS_vm', name: 'CAP Nueva Galia', type: 'CAPs', maintenanceCount: 1, lat: -34.7800, lng: -65.3400 },
+            { id: 14, department: 'APS_vm', name: 'Hospital Buenes Aires', type: 'Hospital', maintenanceCount: 0, lat: -35.2500, lng: -66.1100 }
 
         ];
 
