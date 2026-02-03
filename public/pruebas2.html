@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de control Coordinador - Hospital San Luis</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        /* Stats Cards */
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #e2e8f0;
+            min-height: 120px;
+        }
+
+        /* Request Cards - Full Width style from images */
+        .request-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #e2e8f0;
+            margin-bottom: 1rem;
+            padding: 1.25rem;
+            transition: all 0.2s ease;
+        }
+
+        .request-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+            padding: 0.75rem 0;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .info-item .material-symbols-outlined {
+            color: #94a3b8;
+            font-size: 18px;
+            margin-top: 2px;
+        }
+
+        .info-label {
+            font-size: 0.65rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        .description-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 0.75rem;
+            margin: 0.75rem 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* Badges */
+        .badge-status {
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-pendiente {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-aprobada {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .status-completada {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        /* Modal simple */
+        #modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+        }
+    </style>
+</head>
+
+<body class="bg-[#f3f6f9]">
+
+    <!-- Header similar a la captura -->
+    <header class="bg-white border-b px-8 py-3 flex justify-between items-center sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <button class="text-blue-600 hover:bg-blue-50 p-2 rounded-lg">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </button>
+            <h1 class="text-lg font-semibold text-blue-600">Panel de control Coordinador</h1>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <div class="relative">
+                <span class="material-symbols-outlined text-slate-400">notifications</span>
+                <span
+                    class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center">4</span>
+            </div>
+            <div class="flex items-center gap-3 pl-4 border-l">
+                <div class="text-right">
+                    <p class="text-sm font-bold text-slate-700 leading-tight">Luis Fernández</p>
+                    <p class="text-[11px] text-slate-400">Coordinador Regional</p>
+                </div>
+                <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold">LF
+                </div>
+                <span class="material-symbols-outlined text-slate-400">expand_more</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1600px] mx-auto p-8">
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+            <!-- Pendientes -->
+            <div class="stat-card border-orange-400">
+                <div>
+                    <p class="text-3xl font-bold text-slate-800">1</p>
+                    <p class="text-sm text-slate-400">Pendientes</p>
+                </div>
+                <div class="bg-orange-50 p-2 rounded-lg text-orange-400">
+                    <span class="material-symbols-outlined">more_horiz</span>
+                </div>
+            </div>
+            <!-- Aprobadas -->
+            <div class="stat-card border-blue-400">
+                <div>
+                    <p class="text-3xl font-bold text-slate-800">1</p>
+                    <p class="text-sm text-slate-400">Aprobadas</p>
+                </div>
+                <div class="bg-blue-50 p-2 rounded-lg text-blue-400">
+                    <span class="material-symbols-outlined">task_alt</span>
+                </div>
+            </div>
+            <!-- En Proceso -->
+            <div class="stat-card border-indigo-600">
+                <div>
+                    <p class="text-3xl font-bold text-slate-800">0</p>
+                    <p class="text-sm text-slate-400">En Proceso</p>
+                </div>
+                <div class="bg-indigo-50 p-2 rounded-lg text-indigo-600">
+                    <span class="material-symbols-outlined">build</span>
+                </div>
+            </div>
+            <!-- Completadas -->
+            <div class="stat-card border-green-500">
+                <div>
+                    <p class="text-3xl font-bold text-slate-800">5</p>
+                    <p class="text-sm text-slate-400">Completadas</p>
+                </div>
+                <div class="bg-green-50 p-2 rounded-lg text-green-500">
+                    <span class="material-symbols-outlined">check_circle</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="relative w-full max-w-md">
+                <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400">search</span>
+                <input type="text" placeholder="Buscar por ID, equipo, solicitante..."
+                    class="w-full pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 text-sm">
+            </div>
+            <div class="flex gap-3">
+                <select
+                    class="bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-600 outline-none">
+                    <option>Todos los estados</option>
+                </select>
+                <select
+                    class="bg-white border border-slate-200 rounded-lg px-4 py-2 text-sm text-slate-600 outline-none">
+                    <option>Todas las prioridades</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Requests List -->
+        <div id="requestsContainer">
+            <!-- Tarjetas se cargan aquí -->
+        </div>
+
+    </main>
+
+    <!-- Modal para acciones -->
+    <div id="modal" onclick="closeModal()">
+        <div class="bg-white p-8 rounded-xl max-w-md w-full m-4 shadow-2xl" onclick="event.stopPropagation()">
+            <h2 id="modalTitle" class="text-xl font-bold mb-2">Acción</h2>
+            <p id="modalBody" class="text-slate-500 mb-6 font-light">¿Estás seguro de que quieres realizar esta acción?
+            </p>
+            <div class="flex justify-end gap-3">
+                <button class="px-5 py-2 rounded-lg text-slate-500 font-medium hover:bg-slate-100 transition-colors"
+                    onclick="closeModal()">Cancelar</button>
+                <button id="modalConfirmBtn"
+                    class="px-5 py-2 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors"
+                    onclick="closeModal()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const solicitudes = [
+            { id: 2, titulo: "gas no funciona", idTexto: "Solicitud #2 - 05/11/2025, 01:54 p. m.", prioridad: "Urgente", color: "#dc2626", solicitante: "Roberto López", equipo: "Caldera a Gas", hospital: "Hospital San Luis", tecnico: "Juan Perez", visita: "05/11/2025", desc: "asdsdas", estado: "Completada" },
+            { id: 6, titulo: "No funciona", idTexto: "Solicitud #6 - 06/11/2025, 02:25 p. m.", prioridad: "Media", color: "#f59e0b", solicitante: "Roberto López", equipo: "Resonador Magnético", hospital: "Hospital San Luis", tecnico: "Sin asignar", visita: "Pendiente", desc: "Hola", estado: "Pendiente" },
+            { id: 7, titulo: "dasdas", idTexto: "Solicitud #7 - 06/11/2025, 02:26 p. m.", prioridad: "Media", color: "#f59e0b", solicitante: "Juan Pérez", equipo: "Rayos X Digital", hospital: "Hospital San Luis", tecnico: "Juan Perez", visita: "06/11/2025", desc: "asdas", estado: "Aprobada" }
+        ];
+
+        function renderRequests() {
+            const container = document.getElementById('requestsContainer');
+            container.innerHTML = solicitudes.map(sol => `
+                <div class="request-card" style="border-left-color: ${sol.color}">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">${sol.titulo}</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">${sol.idTexto}</p>
+                        </div>
+                        <span class="px-3 py-1 bg-red-800 text-white rounded text-[10px] font-bold uppercase tracking-wider">${sol.prioridad}</span>
+                    </div>
+
+                    <div class="info-grid">
+                        ${renderInfo('person', 'Solicitante', sol.solicitante)}
+                        ${renderInfo('medical_services', 'Equipo', sol.equipo)}
+                        ${renderInfo('local_hospital', 'Hospital', sol.hospital)}
+                        ${renderInfo('engineering', 'Técnico Asignado', sol.tecnico)}
+                        ${renderInfo('calendar_today', 'Visita Programada', sol.visita)}
+                    </div>
+
+                    <div class="description-box">${sol.desc}</div>
+
+                    <div class="flex justify-between items-center mt-4">
+                        <span class="badge-status status-${sol.estado.toLowerCase()}">${sol.estado}</span>
+                        
+                        <div class="flex gap-2">
+                            <button class="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center shadow-sm" onclick="openModal('Ver Detalle', 'Mostrando detalles de #${sol.id}')">
+                                <span class="material-symbols-outlined text-[20px]">visibility</span>
+                            </button>
+
+                            ${sol.estado === 'Pendiente' ? `
+                                <button class="flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white rounded-lg text-sm font-semibold hover:bg-emerald-600 shadow-sm" onclick="openModal('Aprobar', '¿Aprobar solicitud #${sol.id}?')">
+                                    <span class="material-symbols-outlined text-[18px]">check_circle</span> Aprobar
+                                </button>
+                                <button class="flex items-center gap-2 px-4 py-2 bg-rose-500 text-white rounded-lg text-sm font-semibold hover:bg-rose-600 shadow-sm" onclick="openModal('Rechazar', '¿Rechazar solicitud #${sol.id}?')">
+                                    <span class="material-symbols-outlined text-[18px]">cancel</span> Rechazar
+                                </button>
+                            ` : ''}
+
+                            ${sol.estado === 'Aprobada' ? `
+                                <button class="flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-lg text-sm font-semibold hover:bg-orange-600 shadow-sm" onclick="openModal('Reprogramar', '¿Reprogramar visita #${sol.id}?')">
+                                    <span class="material-symbols-outlined text-[18px]">event_repeat</span> Reprogramar
+                                </button>
+                            ` : ''}
+
+                            <button class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-50 shadow-sm" onclick="openModal('Editar', 'Editando solicitud #${sol.id}')">
+                                <span class="material-symbols-outlined text-[18px]">edit</span> Editar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderInfo(icon, label, value) {
+            return `
+                <div class="info-item">
+                    <span class="material-symbols-outlined">${icon}</span>
+                    <div>
+                        <p class="info-label">${label}</p>
+                        <p class="info-value">${value}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openModal(title, body) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerText = body;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        window.onload = renderRequests;
+    </script>
+</body>
+
+</html>

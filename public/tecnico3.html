@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Órdenes de Trabajo</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        /* CSS del siguiente bloque irá aquí */
+        /* Lo he movido aquí para que sea un solo archivo autoejecutable. */
+        :root {
+            --color-primary: #007bff;
+            --color-primary-dark: #0056b3;
+            --color-secondary: #6c757d;
+            --color-success: #28a745;
+            --color-info: #17a2b8;
+            --color-warning: #ffc107;
+            --color-danger: #dc3545;
+            --color-light: #f8f9fa;
+            --color-dark: #343a40;
+            --color-background: #e9ecef;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Base Global */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background);
+            color: var(--color-dark);
+        }
+
+        /* Componentes Comunes */
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-small {
+            padding: 6px 10px;
+            font-size: 0.85em;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+
+        /* Estilos para Badges de Estado */
+        .badge-pendiente {
+            background-color: var(--color-warning);
+            color: var(--color-dark);
+        }
+
+        .badge-en-proceso {
+            background-color: var(--color-info);
+            color: white;
+        }
+
+        .badge-completada {
+            background-color: var(--color-success);
+            color: white;
+        }
+
+        .badge-cancelada {
+            background-color: var(--color-danger);
+            color: white;
+        }
+
+        /* Estilos para Badges de Prioridad */
+        .priority-badge {
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .priority-baja {
+            background-color: #e0f7fa;
+            color: #00bcd4;
+        }
+
+        .priority-media {
+            background-color: #fff8e1;
+            color: #ff9800;
+        }
+
+        .priority-alta {
+            background-color: #fce4ec;
+            color: #e91e63;
+        }
+
+        .priority-urgente {
+            background-color: #ffebee;
+            color: var(--color-danger);
+        }
+
+        /* Encabezado Principal */
+        .app-header {
+            background-color: white;
+            padding: 20px 40px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .app-header h1 {
+            margin: 0;
+            font-size: 1.8em;
+            color: var(--color-primary-dark);
+        }
+
+        /* Contenedor Principal */
+        .main-container {
+            padding: 0 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Navegación de Filtros */
+        .filter-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 500;
+            color: var(--color-dark);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .filter-btn:hover {
+            background-color: var(--color-light);
+        }
+
+        .filter-btn.active {
+            background-color: var(--color-primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Grid de Órdenes */
+        .order-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        /* Tarjeta de Orden (Order Card) */
+        .order-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid;
+            /* Usado para indicar el estado */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .order-title {
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 2px;
+            color: var(--color-dark);
+        }
+
+        .order-id {
+            font-size: 0.9em;
+            color: var(--color-secondary);
+        }
+
+        .order-body {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .order-detail {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95em;
+        }
+
+        .order-detail .material-symbols-outlined {
+            font-size: 20px;
+            color: var(--color-primary);
+        }
+
+        .order-detail-text {
+            flex-grow: 1;
+        }
+
+        .order-detail-label {
+            font-weight: 500;
+            color: var(--color-secondary);
+            font-size: 0.8em;
+            line-height: 1;
+        }
+
+        .order-detail-value {
+            font-weight: 600;
+            color: var(--color-dark);
+            line-height: 1.2;
+        }
+
+        .order-footer {
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Estado Vacío (Empty State) */
+        .empty-state {
+            grid-column: 1 / -1;
+            /* Ocupa todo el ancho del grid */
+            text-align: center;
+            padding: 50px 20px;
+            background-color: white;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: var(--color-secondary);
+        }
+
+        .empty-state .material-symbols-outlined {
+            font-size: 48px;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            font-size: 1.1em;
+            margin: 0;
+        }
+
+        /* Fin del CSS */
+    </style>
+</head>
+
+<body>
+
+    <header class="app-header">
+        <h1>🛠️ Dashboard de Órdenes de Trabajo</h1>
+        <button class="btn btn-primary" onclick="alert('Funcionalidad de Crear Orden')">
+            <span class="material-symbols-outlined">add_task</span> Crear Nueva OT
+        </button>
+    </header>
+
+    <div class="main-container">
+
+        <nav class="filter-nav">
+            <button class="filter-btn active" data-filter="todas">Todas</button>
+            <button class="filter-btn" data-filter="asignadas">Mis Órdenes</button>
+            <button class="filter-btn" data-filter="pendiente">Pendientes</button>
+            <button class="filter-btn" data-filter="en-proceso">En Proceso</button>
+            <button class="filter-btn" data-filter="completada">Completadas</button>
+        </nav>
+
+        <div id="ordenesContainer" class="order-grid">
+        </div>
+
+        <div style="display:none;">
+            <select id="ordenHospital">
+                <option value="">Seleccione Hospital</option>
+            </select>
+            <select id="ordenEquipo">
+                <option value="">Seleccione Equipo</option>
+            </select>
+        </div>
+    </div>
+
+    <script>
+        // =================================================================
+        // 1. Datos Simulados
+        // =================================================================
+
+        const userTech = { id: 1, nombre: 'Juan Díaz' }; // Técnico logueado
+
+        const hospitales = [
+            { id: 1, nombre: 'Hospital San Luis' },
+            { id: 2, nombre: 'Hospital Villa Mercedes' },
+            { id: 3, nombre: 'CAPS La Punta' }
+        ];
+
+        const equipos = [
+            { id: 101, hospitalId: 1, nombre: 'Tomógrafo GE' },
+            { id: 102, hospitalId: 1, nombre: 'Respirador Drager' },
+            { id: 201, hospitalId: 2, nombre: 'Ecógrafo Philips' },
+            { id: 301, hospitalId: 3, nombre: 'Electrocardiógrafo' }
+        ];
+
+        let ordenes = [
+            {
+                id: 'OT-001',
+                titulo: 'Mant. Preventivo Tomógrafo',
+                descripcion: 'Revisión y calibración anual del Tomógrafo GE en Hospital San Luis. Programado para las 10 AM.',
+                hospitalId: 1,
+                equipoId: 101,
+                prioridad: 'urgente',
+                estado: 'pendiente',
+                tecnicoId: userTech.id, // Asignada a Juan Díaz
+                fechaCreacion: '2025-10-25',
+                fechaInicio: '2025-10-28',
+                fechaFinEstimada: '2025-10-28',
+                notas: 'Se requiere el kit de servicio K-150.',
+                historial: [
+                    { fecha: '2025-10-25 09:00', descripcion: 'Orden creada por Recepción.' },
+                    { fecha: '2025-10-25 10:30', descripcion: 'Asignada al Técnico Juan Díaz.' }
+                ]
+            },
+            {
+                id: 'OT-002',
+                titulo: 'Falla Pantalla Respirador',
+                descripcion: 'La pantalla táctil del Respirador Drager no responde. Es una urgencia crítica.',
+                hospitalId: 1,
+                equipoId: 102,
+                prioridad: 'urgente',
+                estado: 'en-proceso',
+                tecnicoId: userTech.id, // Asignada a Juan Díaz
+                fechaCreacion: '2025-10-27',
+                fechaInicio: '2025-10-27',
+                fechaFinEstimada: '2025-10-28',
+                notas: 'Reemplazo de la unidad de control táctil. En espera de repuesto.',
+                historial: [
+                    { fecha: '2025-10-27 14:00', descripcion: 'Orden creada y marcada como Urgente.' },
+                    { fecha: '2025-10-27 15:00', descripcion: 'Técnico en sitio. Diagnóstico: Falla de pantalla. Estado cambiado a En Proceso.' }
+                ]
+            },
+            {
+                id: 'OT-003',
+                titulo: 'Configuración de Red Ecógrafo',
+                descripcion: 'Conectar Ecógrafo Philips a la red PACS en Hospital Villa Mercedes. Falla de IP.',
+                hospitalId: 2,
+                equipoId: 201,
+                prioridad: 'media',
+                estado: 'completada',
+                tecnicoId: 99, // Asignada a otro técnico
+                fechaCreacion: '2025-10-20',
+                fechaInicio: '2025-10-20',
+                fechaFinEstimada: '2025-10-20',
+                notas: 'Configuración de IP estática y prueba de conectividad exitosa.',
+                historial: [
+                    { fecha: '2025-10-20 11:00', descripcion: 'Orden creada.' },
+                    { fecha: '2025-10-20 15:30', descripcion: 'Trabajo completado. Conexión de red resuelta.' }
+                ]
+            }
+        ];
+
+        // =================================================================
+        // 2. Funciones de Ayuda (Helpers)
+        // =================================================================
+
+        const getHospitalName = (id) => hospitales.find(h => h.id === id)?.nombre || 'Desconocido';
+        const getEquipoName = (id) => equipos.find(e => e.id === id)?.nombre || 'Desconocido';
+        const getStatusClass = (estado) => {
+            const classes = {
+                'pendiente': 'badge-pendiente',
+                'en-proceso': 'badge-en-proceso',
+                'completada': 'badge-completada',
+                'cancelada': 'badge-cancelada'
+            };
+            return classes[estado] || 'badge-pendiente';
+        };
+        const getPriorityClass = (prioridad) => {
+            const classes = {
+                'baja': 'priority-baja',
+                'media': 'priority-media',
+                'alta': 'priority-alta',
+                'urgente': 'priority-urgente'
+            };
+            return classes[prioridad] || 'priority-baja';
+        };
+        const formatPrioridad = (prioridad) => prioridad.charAt(0).toUpperCase() + prioridad.slice(1);
+        const formatEstado = (estado) => estado.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+
+        // =================================================================
+        // 3. Renderizado y Lógica del DOM
+        // =================================================================
+
+        // -- Inicialización de Dropdowns del Modal --
+        const initFormDropdowns = () => {
+            const hospitalSelect = document.getElementById('ordenHospital');
+            const equipoSelect = document.getElementById('ordenEquipo');
+
+            // Solo ejecuta si los elementos del modal existen en el DOM
+            if (!hospitalSelect || !equipoSelect) {
+                console.warn('Advertencia: No se encontraron los elementos del formulario (ordenHospital o ordenEquipo). Saltando inicialización de Dropdowns.');
+                return;
+            }
+
+            // Llenar Hospitales
+            hospitales.forEach(h => {
+                const option = new Option(h.nombre, h.id);
+                hospitalSelect.add(option);
+            });
+
+            // Lógica de Equipos (Dependiente del Hospital)
+            const updateEquipos = (hospitalId) => {
+                equipoSelect.innerHTML = '<option value="">Seleccione un equipo</option>'; // Limpiar
+                if (hospitalId) {
+                    const filteredEquipos = equipos.filter(e => e.hospitalId === parseInt(hospitalId));
+                    filteredEquipos.forEach(e => {
+                        const option = new Option(e.nombre, e.id);
+                        equipoSelect.add(option);
+                    });
+                }
+            };
+
+            hospitalSelect.addEventListener('change', (e) => updateEquipos(e.target.value));
+
+            // Inicializar con el primer hospital si hay alguno (o dejar vacío)
+            if (hospitales.length > 0) {
+                // No seleccionar por defecto, solo preparar la lista si se edita una orden.
+            }
+        };
+
+
+        // -- Renderizado de Tarjeta de Orden --
+        const createOrderCard = (orden) => {
+            const card = document.createElement('div');
+            card.className = `order-card order-status-${orden.estado}`;
+            card.setAttribute('data-id', orden.id);
+            card.style.borderLeftColor = orden.estado === 'pendiente' ? 'var(--color-warning)' :
+                orden.estado === 'en-proceso' ? 'var(--color-info)' :
+                    orden.estado === 'completada' ? 'var(--color-success)' :
+                        'var(--color-danger)'; // Cancelada
+
+            const hospital = getHospitalName(orden.hospitalId);
+            const equipo = getEquipoName(orden.equipoId);
+
+            card.innerHTML = `
+                <div class="order-header">
+                    <div>
+                        <div class="order-title">${orden.titulo}</div>
+                        <div class="order-id">${orden.id}</div>
+                    </div>
+                    <div class="priority-badge ${getPriorityClass(orden.prioridad)}">
+                        ${formatPrioridad(orden.prioridad)}
+                    </div>
+                </div>
+
+                <div class="order-body">
+                    <div class="order-detail">
+                        <span class="material-symbols-outlined">apartment</span>
+                        <div class="order-detail-text">
+                            <div class="order-detail-label">Hospital:</div>
+                            <div class="order-detail-value">${hospital}</div>
+                        </div>
+                    </div>
+                    <div class="order-detail">
+                        <span class="material-symbols-outlined">devices_other</span>
+                        <div class="order-detail-text">
+                            <div class="order-detail-label">Equipo:</div>
+                            <div class="order-detail-value">${equipo}</div>
+                        </div>
+                    </div>
+                    <div class="order-detail">
+                        <span class="material-symbols-outlined">calendar_today</span>
+                        <div class="order-detail-text">
+                            <div class="order-detail-label">Fecha Est. Fin:</div>
+                            <div class="order-detail-value">${orden.fechaFinEstimada}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-footer">
+                    <span class="badge ${getStatusClass(orden.estado)}">
+                        ${formatEstado(orden.estado)}
+                    </span>
+                    <button class="btn btn-small btn-secondary" onclick="openOrderModal('${orden.id}')">
+                        Ver Detalle
+                    </button>
+                </div>
+            `;
+            return card;
+        };
+
+        // 💡 Lógica para Renderizar TODAS las Órdenes 💡
+        const renderOrderList = (filter = 'todas') => {
+            const container = document.getElementById('ordenesContainer');
+            if (!container) return; // Asegurar que el contenedor existe
+
+            // 1. Limpiar el contenedor actual
+            container.innerHTML = '';
+
+            // 2. Filtrar las órdenes
+            const filteredOrders = ordenes.filter(orden => {
+                if (filter === 'todas') return true;
+                if (filter === 'asignadas') return orden.tecnicoId === userTech.id; // Asignadas al técnico logueado
+                return orden.estado === filter;
+            });
+
+            // 3. Crear y añadir las tarjetas al DOM
+            if (filteredOrders.length > 0) {
+                // Ordenar por prioridad (urgente > alta > media > baja) y luego por fecha
+                const priorityOrder = { 'urgente': 4, 'alta': 3, 'media': 2, 'baja': 1, 'default': 0 };
+
+                filteredOrders.sort((a, b) => {
+                    // Criterio 1: Prioridad
+                    const priorityA = priorityOrder[a.prioridad] || 0;
+                    const priorityB = priorityOrder[b.prioridad] || 0;
+                    if (priorityB !== priorityA) {
+                        return priorityB - priorityA; // Descendente (más alta primero)
+                    }
+                    // Criterio 2: Fecha de Creación (más reciente primero)
+                    return new Date(b.fechaCreacion) - new Date(a.fechaCreacion);
+                });
+
+                filteredOrders.forEach(orden => {
+                    const card = createOrderCard(orden);
+                    container.appendChild(card);
+                });
+            } else {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <span class="material-symbols-outlined">check_box</span>
+                        <p>No hay órdenes de trabajo ${filter === 'todas' ? 'en el sistema' : `con el estado "${formatEstado(filter)}"`}.</p>
+                    </div>
+                `;
+            }
+        };
+
+        // 💡 Lógica para Manejar los Filtros del Menú 💡
+        const setupFilters = () => {
+            // Asumo que tienes botones/enlaces con la clase 'filter-btn' y el atributo 'data-filter'
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const filterValue = e.currentTarget.getAttribute('data-filter');
+
+                    // Actualizar el estado activo visual
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+
+                    // Renderizar con el nuevo filtro
+                    renderOrderList(filterValue);
+                });
+            });
+
+            // Inicializar el filtro para el botón 'todas' si no se hace en HTML
+            const defaultFilter = document.querySelector('.filter-btn.active')?.getAttribute('data-filter') || 'todas';
+            renderOrderList(defaultFilter);
+        };
+
+        // -- Lógica del Modal (Simulada) --
+        const openOrderModal = (ordenId) => {
+            const orden = ordenes.find(o => o.id === ordenId);
+            if (orden) {
+                let historialText = orden.historial.map(h => `- [${h.fecha}] ${h.descripcion}`).join('\n');
+                alert(
+                    `
+--- Detalle de la Orden ${ordenId} ---
+Título: ${orden.titulo}
+Hospital: ${getHospitalName(orden.hospitalId)}
+Equipo: ${getEquipoName(orden.equipoId)}
+Descripción: ${orden.descripcion}
+Prioridad: ${formatPrioridad(orden.prioridad)}
+Estado: ${formatEstado(orden.estado)}
+Notas: ${orden.notas}
+
+--- Historial ---
+${historialText}
+`
+                );
+            } else {
+                alert(`Error: Orden ${ordenId} no encontrada.`);
+            }
+        };
+
+        // =================================================================
+        // 4. Inicialización
+        // =================================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log(`Bienvenido, ${userTech.nombre}. Cargando Órdenes de Trabajo...`);
+            initFormDropdowns();
+            setupFilters(); // Carga inicial de la lista
+        });
+
+    </script>
+</body>
+
+</html>
